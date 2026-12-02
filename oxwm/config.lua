@@ -40,7 +40,7 @@ local terminal = "alacritty"
 --     blue = "#6dade3",
 --     purple = "#ad8ee6",
 -- }
-local colors = require("catppuccin")
+local colors = require("nord")
 
 -- Workspace tags - can be numbers, names, or icons (requires a Nerd Font)
 local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
@@ -334,6 +334,6 @@ oxwm.key.chord({
 -- Uncomment and modify these examples, or add your own
 
 oxwm.autostart("picom")
-oxwm.autostart("feh --bg-scale ~/Pictures/Wallpapers/bluehour.jpg")
+oxwm.autostart("feh --bg-scale ~/Pictures/Wallpapers/old-car.jpg")
 -- oxwm.autostart("dunst")
 -- oxwm.autostart("nm-applet")
