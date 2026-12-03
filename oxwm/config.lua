@@ -47,15 +47,15 @@ local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
 -- local tags = { "", "󰊯", "", "", "󰙯", "󱇤", "", "󱘶", "󰧮" } -- Example of nerd font icon tags
 
 -- Font for the status bar (use "fc-list" to see available fonts)
-local bar_font = "monospace:style=Bold:size=10"
+local bar_font = "JetBrains Mono Nerd Font:style=Bold:size=10"
 
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
     oxwm.bar.block.ram({
-        format = "Ram: {used}/{total} GB",
+        format = "󰍛 {used}/{total} GB",
         interval = 5,
-        color = colors.light_blue,
+        color = colors.purple,
         underline = true,
     }),
     oxwm.bar.block.static({
@@ -65,9 +65,9 @@ local blocks = {
         underline = false,
     }),
     oxwm.bar.block.shell({
-        format = "{}",
+        format = " {}",
         command = "uname -r",
-        interval = 999999999,
+        interval = 300,
         color = colors.red,
         underline = true,
     }),
@@ -79,11 +79,12 @@ local blocks = {
     }),
     oxwm.bar.block.datetime({
         format = "{}",
-        date_format = "%a, %b %d - %-I:%M %P",
+        date_format = "%b %d - %H:%M",
         interval = 1,
         color = colors.cyan,
         underline = true,
     }),
+
     -- Uncomment to add battery status (useful for laptops)
     oxwm.bar.block.battery({
         format = "Bat: {}%",
@@ -97,6 +98,7 @@ local blocks = {
         -- click = "alacritty -e btop",
         -- click = { command = "bluetui", floating = true },
     }),
+    oxwm.bar.block.systray({}),
 };
 
 -------------------------------------------------------------------------------
@@ -334,6 +336,6 @@ oxwm.key.chord({
 -- Uncomment and modify these examples, or add your own
 
 oxwm.autostart("picom")
-oxwm.autostart("feh --bg-scale ~/Pictures/Wallpapers/old-car.jpg")
+oxwm.autostart("feh --bg-scale ~/Pictures/Wallpapers/mountains.png")
 -- oxwm.autostart("dunst")
 -- oxwm.autostart("nm-applet")
