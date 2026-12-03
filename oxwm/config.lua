@@ -67,7 +67,7 @@ local blocks = {
     oxwm.bar.block.shell({
         format = " {}",
         command = "uname -r",
-        interval = 300,
+        interval = 60,
         color = colors.red,
         underline = true,
     }),
@@ -134,9 +134,9 @@ oxwm.set_layout_symbol("tabbed", "[=]")
 -- Border configuration
 
 -- Width in pixels
-oxwm.border.set_width(2)
+oxwm.border.set_width(3)
 -- Color of focused window border
-oxwm.border.set_focused_color(colors.blue)
+oxwm.border.set_focused_color(colors.green)
 -- Color of unfocused window borders
 oxwm.border.set_unfocused_color(colors.grey)
 
@@ -215,7 +215,8 @@ oxwm.bar.set_scheme_urgent(colors.red, colors.bg, colors.red)
 
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
 -- Launch Dmenu
-oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run" }))
+-- oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run" }))
+oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run -fn 'JetBrainsMono Nerd Font:bold:size=10' -nb '#2E3440' -nf '#D8DEE9' -sb '#5E81AC' -sf '#2E3440'" }))
 -- Copy screenshot to clipboard
 oxwm.key.bind({ modkey }, "S", oxwm.spawn({ "sh", "-c", "maim -s | xclip -selection clipboard -t image/png" }))
 oxwm.key.bind({ modkey }, "Q", oxwm.client.kill())
