@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-folders=("zed" "helix" "alacritty" "oxwm" "picom")
+folders=( "helix" "oxwm" "picom")
 
 for folder in "${folders[@]}"
 do
