@@ -2,6 +2,7 @@
 
 My NixOS setup. The system is a flake (`flake.nix`) that pulls in `configuration.nix`,
 and Home Manager takes care of my user config in `home.nix`. OXWM lives in `oxwm.nix`.
+Graphics driver notes are in [NVIDIA.md](NVIDIA.md).
 
 ## Rebuilding
 
