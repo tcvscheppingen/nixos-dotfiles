@@ -7,6 +7,8 @@
   home.homeDirectory = "/home/thymen";
   home.stateVersion = "26.05";
 
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   programs.bash = {
     enable = true;
     shellAliases = {
