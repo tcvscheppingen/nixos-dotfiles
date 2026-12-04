@@ -176,9 +176,9 @@ in
       extraConfig = ''
         oxwm.set_floating_position("center")
 
-        -- systray is not a supported block kind in the module
-        table.insert(blocks, oxwm.bar.block.systray({}))
-        oxwm.bar.set_blocks(blocks)
+        -- systray is not a supported block kind in the module.
+        -- set_blocks appends to the existing blocks, so only pass the new one.
+        oxwm.bar.set_blocks({ oxwm.bar.block.systray({}) })
       '';
     };
   };
