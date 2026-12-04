@@ -39,9 +39,6 @@
         }
       ];
     };
-
-    # Custom theme, not in use (select it with settings.theme = "steel")
-    themes.steel = builtins.fromTOML (builtins.readFile ./helix/themes/steel.toml);
   };
 
   # Compositor, started as a systemd user service with the graphical session
