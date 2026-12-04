@@ -35,8 +35,10 @@ Every few weeks, check if the newer driver works again:
    if you want to know why, then reboot and pick the previous generation in the
    boot menu. Undo the change with `git checkout nvidia.nix` and rebuild.
 
-Searching the [nixpkgs issues](https://github.com/NixOS/nixpkgs/issues) for
-"libnvidia-allocator" is a quick way to see if the bug has been fixed.
+It's a known nixpkgs bug, the fix is
+[nixpkgs#595555](https://github.com/NixOS/nixpkgs/pull/595555). Once that's merged
+and backported to 26.11 (and the weekly update has pulled it in), the newer driver
+should work again.
 
 ## When a kernel update breaks the build
 
