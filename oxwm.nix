@@ -113,9 +113,12 @@ in
         { match.instance = "gimp"; floating = true; }
       ];
 
-      autostart = [
-        "feh --bg-scale ~/Pictures/Wallpapers/mountains.png"
-      ];
+      # NixOS reads the image at ~/.background-image to set the wallpaper
+      # You can also use feh to set the wallpaper at launch.
+      # use `cp ./mountains.png ~/.background-image` to set the wallpaper using NixOS.
+      # autostart = [
+        # "feh --bg-scale ~/Pictures/Wallpapers/mountains.png"
+      # ];
 
       binds = [
         { key = "Return"; action = "oxwm.spawn_terminal()"; }
