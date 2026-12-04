@@ -7,9 +7,9 @@
 {
 
   imports =
-    [ # Machine-specific hardware scan (disks, LUKS, swap), kept outside the repo.
-      # Absolute path, so builds need --impure.
-      /etc/nixos/hardware-configuration.nix
+    [ # Machine-specific hardware scan (disks, LUKS, swap).
+      # Replace with the generated one after a reinstall.
+      ./hardware-configuration.nix
       ./nvidia.nix
     ];
 
@@ -39,8 +39,7 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  
-  boot.initrd.luks.devices."luks-2d090a0f-57ff-4afe-a60e-3f907a47da7a".device = "/dev/disk/by-uuid/2d090a0f-57ff-4afe-a60e-3f907a47da7a";
+
   networking.hostName = "nixos"; # Define your hostname.
   networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

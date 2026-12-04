@@ -26,6 +26,10 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  # Encrypted swap. The installer puts this line in /etc/nixos/configuration.nix,
+  # so copy it over here after a reinstall.
+  boot.initrd.luks.devices."luks-2d090a0f-57ff-4afe-a60e-3f907a47da7a".device = "/dev/disk/by-uuid/2d090a0f-57ff-4afe-a60e-3f907a47da7a";
+
   swapDevices =
     [ { device = "/dev/mapper/luks-2d090a0f-57ff-4afe-a60e-3f907a47da7a"; }
     ];

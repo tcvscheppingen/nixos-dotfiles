@@ -1,26 +1,44 @@
 # Dotfiles
 
-A collection of some config files for my setup on NixOS.
+My NixOS setup. The system is a flake (`flake.nix`) that pulls in `configuration.nix`,
+and Home Manager takes care of my user config in `home.nix`. OXWM lives in `oxwm.nix`.
 
-The system is defined as a flake (`flake.nix`), with Home Manager (`home.nix`)
-managing user config. OXWM is configured in Nix in `oxwm.nix`.
+## Rebuilding
 
-## Building the system
-
-From the root of this repo:
+From the repo (or just run `nrs`, which points at `~/Projects/dotfiles`):
 
 ```sh
-sudo nixos-rebuild switch --flake .#nixos --impure
+sudo nixos-rebuild switch --flake .#nixos
 ```
 
-`--impure` is needed because the machine-specific `/etc/nixos/hardware-configuration.nix`
-(disks, LUKS, swap) is imported from outside the repo. On a fresh install, the
-installer generates it; add the encrypted swap LUKS line to it if needed.
+Flakes only see files git knows about, so `git add` new files before building.
+To update nixpkgs, Home Manager and oxwm, run `nix flake update`, rebuild and commit `flake.lock`.
 
-- New files must be `git add`-ed before building, flakes only see tracked files.
-- Update all inputs (nixpkgs, Home Manager, oxwm) with `nix flake update`, then rebuild and commit `flake.lock`.
-- First build on a machine without flakes enabled yet:
-  `sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake .#nixos --impure`
+## Installing on a fresh machine
+
+1. Install NixOS with the graphical installer. Use `thymen` as the username, `nixos` as
+   the hostname and pick "No desktop".
+2. Grab git and clone the repo:
+   ```sh
+   nix-shell -p git
+   git clone https://github.com/tcvscheppingen/nixos-dotfiles ~/Projects/dotfiles
+   cd ~/Projects/dotfiles
+   ```
+3. The disk UUIDs change with every install, so swap in the new hardware config:
+   ```sh
+   cp /etc/nixos/hardware-configuration.nix .
+   grep luks /etc/nixos/configuration.nix
+   ```
+   The installer puts the encrypted swap line in its own `configuration.nix`. Paste the
+   line from the `grep` back into `hardware-configuration.nix`, where the old one was.
+   Don't skip this step: the build works fine with old UUIDs, but the system won't boot.
+4. Flakes aren't enabled yet, so turn them on for the first build:
+   ```sh
+   sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake .#nixos
+   ```
+5. Commit the new hardware config, reboot and log in to OXWM.
+
+No NVIDIA card in the new machine? Drop `./nvidia.nix` from the imports in `configuration.nix`.
 
 ## Further reading
 
