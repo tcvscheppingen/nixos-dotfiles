@@ -159,12 +159,6 @@
    ];
 
   programs.git.enable = true;
-  programs.git.config = {
-    settings.user = {
-      name  = "Thymen van Scheppingen";
-      email = "t.c.scheppingen@protonmail.com";
-    };
-  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
