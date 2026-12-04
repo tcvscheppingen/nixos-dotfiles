@@ -1,0 +1,161 @@
+== version
+26.11.20261203.dd3cfca (Zokor)
+7.3.7
+== kernel modules
+nvidia_drm            176128  0
+nvidia_uvm           2486272  0
+nvidia_modeset       2048000  1 nvidia_drm
+i915                 5177344  2
+nvidia              18345984  2 nvidia_uvm,nvidia_modeset
+drm_buddy              12288  2 xe,i915
+intel_gtt              36864  1 i915
+i2c_algo_bit           24576  2 xe,i915
+drm_ttm_helper         20480  2 nvidia_drm,xe
+ttm                   139264  3 drm_ttm_helper,xe,i915
+drm_display_helper    356352  3 nvidia_drm,xe,i915
+cec                    90112  3 drm_display_helper,xe,i915
+video                  81920  3 xe,i915,nvidia_modeset
+aead                   20480  8 gcm,dm_crypt,ccm,nvidia,xfrm_algo,mac80211,aesni_intel,aes
+== display-manager
+× display-manager.service - Display Manager
+     Loaded: loaded (/etc/systemd/system/display-manager.service; linked; preset: ignored)
+     Active: failed (Result: start-limit-hit) since Fri 2026-12-04 12:48:33 CET; 1min 27s ago
+   Duration: 280ms
+ Invocation: 96e2c681786e47f5a74b985539db6a5a
+    Process: 1388 ExecStartPre=/nix/store/32hlqfyyr3vrx5vx3qczm7x2nbysklfm-unit-script-display-manager-pre-start/bin/display-manager-pre-start (code=exited, status=0/SUCCESS)
+    Process: 1390 ExecStart=/nix/store/sx8kbkdr17kirvnx4nkcjzdv2swzs6mm-unit-script-display-manager-start/bin/display-manager-start (code=exited, status=1/FAILURE)
+   Main PID: 1390 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+         IO: 0B read, 0B written
+   Mem peak: 28.7M
+        CPU: 108ms
+
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Scheduled restart job, restart counter is at 3.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Start request repeated too quickly.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Failed with result 'start-limit-hit'.
+dec 04 12:48:33 nixos systemd[1]: Failed to start Display Manager.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+                                              Stack trace of thread 1398:
+                                              #0  0x00007b5b1d0a18ac __pthread_kill_implementation (libc.so.6 + 0xa18ac)
+                                              #1  0x00007b5b1d0428be raise (libc.so.6 + 0x428be)
+                                              #2  0x00007b5b1d02943f abort (libc.so.6 + 0x2943f)
+                                              #3  0x00005a522fabda2a OsAbort (Xorg + 0x17da2a)
+                                              #4  0x00005a522fac4123 AbortServer (Xorg + 0x184123)
+                                              #5  0x00005a522fac52a7 FatalError (Xorg + 0x1852a7)
+                                              #6  0x00005a522fabab2c OsSigHandler (Xorg + 0x17ab2c)
+                                              #7  0x00007b5b1d0429f0 n/a (libc.so.6 + 0x429f0)
+                                              
+                                              Stack trace of thread 1415:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1417:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1416:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1414:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              ELF object binary architecture: AMD x86-64
+dec 04 12:48:32 nixos systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
+dec 04 12:48:32 nixos systemd[1]: display-manager.service: Failed with result 'exit-code'.
+dec 04 12:48:32 nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+dec 04 12:48:32 nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Scheduled restart job, restart counter is at 3.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Start request repeated too quickly.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Failed with result 'start-limit-hit'.
+dec 04 12:48:33 nixos systemd[1]: Failed to start Display Manager.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+dec 04 12:48:33 nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+== lightdm
+tail: cannot open '/var/log/lightdm/*.log' for reading: No such file or directory
+== errors
+                                              #6  0x00005a522fabab2c OsSigHandler (Xorg + 0x17ab2c)
+                                              #7  0x00007b5b1d0429f0 n/a (libc.so.6 + 0x429f0)
+                                              
+                                              Stack trace of thread 1415:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1417:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1416:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              
+                                              Stack trace of thread 1414:
+                                              #0  0x00007b5b1d0a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                                              #1  0x00007b5b1d09bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                                              #2  0x00007b5b1d09ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                                              #3  0x00007b5b191a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                                              #4  0x00007b5b1915699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                                              #5  0x00007b5b191a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                                              #6  0x00007b5b1d09f751 start_thread (libc.so.6 + 0x9f751)
+                                              #7  0x00007b5b1d12ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                                              ELF object binary architecture: AMD x86-64
+dec 04 12:48:33 nixos systemd[1]: Failed to start Display Manager.
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.openobex' in service file '/run/current-system/sw/share/dbus-1/services/obex-data-server.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Applet' in service file '/run/current-system/sw/share/dbus-1/services/org.blueman.Applet.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Manager' in service file '/run/current-system/sw/share/dbus-1/services/org.blueman.Manager.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.ColorHelper' in service file '/nix/store/w1wiphzis4akq334mvnar1ky6cddli3b-colord-1.4.8/share/dbus-1/services/org.freedesktop.ColorHelper.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.openobex' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/obex-data-server.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Applet' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.blueman.Applet.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Manager' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.blueman.Manager.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.bluez.obex' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.bluez.obex.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.ColorHelper' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.freedesktop.ColorHelper.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.import1' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.freedesktop.import1.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.machine1' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.freedesktop.machine1.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.portable1' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.freedesktop.portable1.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.freedesktop.systemd1' in service file '/nix/store/9qk19nzbmfrms6f3wh6ppvjf9rn8h1c6-system-path/share/dbus-1/services/org.freedesktop.systemd1.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.bluez.obex' in service file '/nix/store/px744qb7hdr3fijdxi199093z0igcqsm-bluez-5.87/share/dbus-1/services/org.bluez.obex.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Applet' in service file '/nix/store/6r5fsankr4inv2fl725gjx140ncmrm8g-blueman-2.4.6/share/dbus-1/services/org.blueman.Applet.service'
+dec 04 12:48:42 nixos dbus-broker-launch[1995]: Ignoring duplicate name 'org.blueman.Manager' in service file '/nix/store/6r5fsankr4inv2fl725gjx140ncmrm8g-blueman-2.4.6/share/dbus-1/services/org.blueman.Manager.service'
