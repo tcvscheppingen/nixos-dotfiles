@@ -11,10 +11,10 @@
     enable = true;
     shellAliases = {
       btw = "echo i use nixos btw";
-      nrs = "sudo nixos-rebuild switch";
-      ngc = "sudo nix-collect-garbage -d";
-      ngo = "sudo nix-store --optimise";
-      ngsc = "sudo nix-store --gc";
+      nrs = "sudo nixos-rebuild switch --flake ~/Projects/dotfiles#nixos --impure"; # Set this to the repo path.
+      ncg = "sudo nix-collect-garbage -d";
+      nso = "sudo nix-store --optimise";
+      nshc = "sudo nix-store --gc";
     };
   };
 
