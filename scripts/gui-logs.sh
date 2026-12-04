@@ -4,18 +4,28 @@
 out="${1:-$HOME/gui-logs.txt}"
 
 {
-  echo "== version";        nixos-version; uname -r
-  echo "== gpus and drivers"; lspci -k | grep -A3 -E 'VGA|3D|Display'
-  echo "== kernel modules"; lsmod | grep -E 'nvidia|i915|xe'
+  echo "== version"; nixos-version; uname -r
 
-  # NixOS sends the Xorg log to the journal, not to /var/log.
-  # Skip stack-trace lines so the actual error messages aren't pushed out.
-  echo "== display-manager + Xorg (this boot)"
+  echo "== gpus and drivers"
+  nix shell nixpkgs#pciutils -c lspci -k | grep -A3 -E 'VGA|3D|Display'
+
+  echo "== kernel modules"; lsmod | grep -E '^(nvidia|i915|xe) '
+
+  # Xorg's own log, see services.xserver.logFile in configuration.nix.
+  # (EE) lines are errors, (WW) warnings; the end shows where it stopped.
+  echo "== Xorg log"
+  sudo cat /var/log/X.0.log
+
+  echo "== display-manager (this boot, without stack traces)"
   journalctl -b -u display-manager --no-pager -o short-monotonic \
-    | grep -vE '^\s+(#[0-9]+|Stack trace|$)' | head -300
+    | grep -vE '^\s+(#[0-9]+|Stack trace|Module |ELF |$)' | head -100
 
-  echo "== Xorg crash"
-  sudo coredumpctl info --no-pager Xorg 2>&1 | grep -vE '^\s+#[0-9]+ .*(pthread|futex|syscall_cancel|cnd_wait|util_queue|thrd|clone3)' | head -120
+  # The X server process is named "X". gdb unwinds through the crash
+  # signal handler, which the journal's stack trace stops at.
+  echo "== X crash backtrace"
+  gdb="$(nix build --no-link --print-out-paths nixpkgs#gdb)/bin/gdb"
+  sudo coredumpctl debug --no-pager X --debugger="$gdb" \
+    -A "-batch -ex 'thread 1' -ex 'bt 40'" 2>&1 | tail -60
 } > "$out" 2>&1
 
 echo "Logs written to $out"

@@ -70,6 +70,8 @@
 
 
   services.xserver.enable = true;
+  # Keep Xorg's own log (NixOS discards it by default), useful when X won't start.
+  services.xserver.logFile = "/var/log/X.0.log";
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.windowManager.oxwm.enable = true;
 
