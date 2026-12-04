@@ -13,6 +13,7 @@ sudo nixos-rebuild switch --flake .#nixos
 
 Flakes only see files git knows about, so `git add` new files before building.
 To update nixpkgs, Home Manager and oxwm, run `nix flake update`, rebuild and commit `flake.lock`.
+A GitHub Action also does this every Saturday and opens a PR; merge it, pull and run `nrs`.
 
 ## Installing on a fresh machine
 

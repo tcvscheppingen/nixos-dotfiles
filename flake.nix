@@ -2,15 +2,15 @@
   description = "Thymen's NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # No `follows` here: oxwm builds with zig_0_16 from its own nixos-unstable
-    # pin, which the stable 26.05 nixpkgs may not have.
+    # pin, which stable nixpkgs may not have.
     oxwm.url = "github:tonybanters/oxwm";
   };
 
