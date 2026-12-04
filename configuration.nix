@@ -4,19 +4,18 @@
 
 { config, pkgs, ... }:
 
-let
-  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz;
-in
-
 {
-  
+
   imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+    [ # Machine-specific hardware scan (disks, LUKS, swap), kept outside the repo.
+      # Absolute path, so builds need --impure.
+      /etc/nixos/hardware-configuration.nix
       ./nvidia.nix
-      (import "${home-manager}/nixos")
     ];
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Home Manager itself is imported in flake.nix
   home-manager.useUserPackages = true;
   home-manager.useGlobalPkgs = true;
   home-manager.backupFileExtension = "backup";
@@ -113,7 +112,6 @@ in
     packages = with pkgs; [
 	    brave
 	    steam
-	    helix
 	    signal-desktop
 	    alacritty
 	    dmenu
@@ -157,7 +155,6 @@ in
      cargo
      rustc
      stdenv.cc
-     picom
 	   clang-tools
    ];
 

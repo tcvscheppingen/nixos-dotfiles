@@ -1,6 +1,8 @@
 { config, pkgs, ...}:
 
 {
+  imports = [ ./oxwm.nix ];
+
   home.username = "thymen";
   home.homeDirectory = "/home/thymen";
   home.stateVersion = "26.05";
@@ -19,6 +21,34 @@
   home.packages = with pkgs; [
     bat
   ];
+
+  programs.helix = {
+    enable = true;
+    settings.theme = "nord";
+
+    languages = {
+      language-server.rust-analyzer = {
+        command = "/run/current-system/sw/bin/rust-analyzer";
+        config.cargo.features = "all";
+      };
+      language = [
+        {
+          name = "rust";
+          formatter.command = "/run/current-system/sw/bin/rustfmt";
+          auto-format = true;
+        }
+      ];
+    };
+
+    # Custom theme, not in use (select it with settings.theme = "steel")
+    themes.steel = builtins.fromTOML (builtins.readFile ./helix/themes/steel.toml);
+  };
+
+  # Compositor, started as a systemd user service with the graphical session
+  services.picom = {
+    enable = true;
+    backend = "xrender";
+  };
 
   programs.alacritty = {
     enable = true;
