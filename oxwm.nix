@@ -84,7 +84,7 @@ in
           separator
           {
             kind = "shell";
-            format = " {}";
+            format = " {}";
             command = "uname -r";
             interval = 60;
             color = colors.red;
@@ -122,7 +122,7 @@ in
         { key = "D"; action = ''oxwm.spawn({ "sh", "-c", "${dmenu}" })''; }
         { key = "S"; action = ''oxwm.spawn({ "sh", "-c", "maim -s | xclip -selection clipboard -t image/png" })''; }
         { key = "Q"; action = "oxwm.client.kill()"; }
-        { key = "W"; action = ''oxwm.spawn("librewolf")''; }
+        { key = "W"; action = ''oxwm.spawn("brave")''; }
 
         { mods = [ modkey "Shift" ]; key = "Slash"; action = "oxwm.show_keybinds()"; }
 
