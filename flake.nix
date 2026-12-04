@@ -19,8 +19,11 @@
       system = "x86_64-linux";
       modules = [
         ./configuration.nix
-        # Builds the oxwm window manager from the same source as the HM module
+        # Builds the oxwm window manager from the same source as the HM module.
+        # nixpkgs ships its own oxwm module declaring the same options, so
+        # disable that one to avoid a "already declared" conflict.
         oxwm.nixosModules.default
+        { disabledModules = [ "services/x11/window-managers/oxwm.nix" ]; }
         home-manager.nixosModules.home-manager
         {
           # Makes programs.oxwm available in home.nix
