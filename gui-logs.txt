@@ -1,0 +1,409 @@
+== version
+26.11.20261203.dd3cfca (Zokor)
+7.3.7
+== gpus and drivers
+00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 01)
+	DeviceName: Onboard IGD
+	Subsystem: Hewlett-Packard Company Device 8846
+	Kernel driver in use: i915
+--
+01:00.0 3D controller: NVIDIA Corporation TU117GLM [Quadro T500 Mobile] (rev a1)
+	Subsystem: Hewlett-Packard Company Device 8848
+	Kernel driver in use: nvidia
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+== kernel modules
+xe                   4685824  0
+nvidia              18345984  2 nvidia_uvm,nvidia_modeset
+i915                 5177344  2
+== Xorg log
+[    18.325] 
+X.Org X Server 1.21.1.25
+X Protocol Version 11, Revision 0
+[    18.325] Current Operating System: Linux nixos 7.3.7 #1-NixOS SMP PREEMPT_DYNAMIC @1796039807 x86_64
+[    18.325] Kernel command line: initrd=\EFI\nixos\79mijyaij2nq2lsc7rzim222fwxpys87-initrd-linux-7.3.7-initrd.efi init=/nix/store/yka9wn5n2zy3x3hcbcci9yxwcpmrnlrn-nixos-system-nixos-26.11.20261203.dd3cfca/init root=fstab loglevel=4 lsm=landlock,yama,bpf
+[    18.325]  
+[    18.325] Current version of pixman: 0.46.4
+[    18.325] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[    18.325] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    18.325] (++) Log file: "/var/log/X.0.log", Time: Fri Dec  4 13:00:21 2026
+[    18.325] (++) Using config file: "/nix/store/y357aqrdl63r357wifvdz5zn2naxr7k6-xserver.conf"
+[    18.325] (==) Using config directory: "/etc/X11/xorg.conf.d"
+[    18.325] (==) Using system config directory "/nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/share/X11/xorg.conf.d"
+[    18.326] (==) ServerLayout "Layout[all]"
+[    18.326] (**) |-->Screen "Screen-modesetting[0]" (0)
+[    18.326] (**) |   |-->Monitor "<default monitor>"
+[    18.326] (**) |   |-->Device "Device-modesetting[0]"
+[    18.326] (**) |   |-->GPUDevice "Device-nvidia[0]"
+[    18.326] (==) No monitor specified for screen "Screen-modesetting[0]".
+	Using a default monitor configuration.
+[    18.326] (**) Option "DontZap" "on"
+[    18.326] (**) Option "AllowMouseOpenFail" "on"
+[    18.326] (**) Allowing byte-swapped clients
+[    18.326] (==) Automatically adding devices
+[    18.326] (==) Automatically enabling devices
+[    18.326] (==) Automatically adding GPU devices
+[    18.326] (==) Automatically binding GPU devices
+[    18.326] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/misc" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/TTF" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/OTF" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/Type1" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/100dpi" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (WW) The directory "/nix/store/m5jk48amh0gdwvnc5dzaxcwc4js3wxac-font-util-1.4.2/share/fonts/X11/75dpi" does not exist.
+[    18.326] 	Entry deleted from font path.
+[    18.326] (**) FontPath set to:
+	/nix/store/agm1yb2ip7cv8p5qydzpc2hqz79wglan-font-cursor-misc-1.0.4/share/fonts/X11/misc,
+	/nix/store/mnpx1rcad81hjcv1w1al94z498y3w0gg-font-misc-misc-1.1.3/share/fonts/X11/misc,
+	/nix/store/zi4plgn4xjw6mj7nv22xjy7ry91qlkck-font-adobe-100dpi-1.0.4/share/fonts/X11/100dpi,
+	/nix/store/ckbywq9i5bxcv3a1ay0qswyg0yfj91xf-font-adobe-75dpi-1.0.4/share/fonts/X11/75dpi
+[    18.326] (**) ModulePath set to "/nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules,/nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/lib/xorg/modules,/nix/store/l9gqnqcpna3x75z7kkyqmcpp0f3lfsgn-xf86-input-evdev-2.11.0/lib/xorg/modules,/nix/store/451sfpq5jdzqmc42300w5j83y95cgxdc-xf86-input-libinput-1.5.0/lib/xorg/modules"
+[    18.326] (II) The server relies on udev to provide the list of input devices.
+	If no devices become available, reconfigure udev or disable AutoAddDevices.
+[    18.326] (II) Module ABI versions:
+[    18.326] 	X.Org ANSI C Emulation: 0.4
+[    18.326] 	X.Org Video Driver: 25.2
+[    18.326] 	X.Org XInput driver : 24.4
+[    18.326] 	X.Org Server Extension : 10.0
+[    18.326] (++) using VT number 1
+
+[    18.326] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
+[    18.327] (II) xfree86: Adding drm device (/dev/dri/card1)
+[    18.327] (II) Platform probe for /sys/devices/pci0000:00/0000:00:02.0/drm/card1
+[    18.341] (II) xfree86: Adding drm device (/dev/dri/card0)
+[    18.341] (II) Platform probe for /sys/devices/pci0000:00/0000:00:06.0/0000:01:00.0/drm/card0
+[    18.343] (--) PCI:*(0@0:2:0) 8086:9a49:103c:8846 rev 1, Mem @ 0x6054000000/16777216, 0x4000000000/268435456, I/O @ 0x00004000/64, BIOS @ 0x????????/131072
+[    18.343] (--) PCI: (1@0:0:0) 10de:1fbb:103c:8848 rev 161, Mem @ 0x6f000000/16777216, 0x6040000000/268435456, 0x6050000000/33554432, I/O @ 0x00003000/128
+[    18.343] (II) Open ACPI successful (/var/run/acpid.socket)
+[    18.343] (II) "glx" will be loaded by default.
+[    18.343] (II) LoadModule: "glx"
+[    18.343] (II) Loading /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/lib/xorg/modules/extensions/libglx.so
+[    18.346] (II) Module glx: vendor="X.Org Foundation"
+[    18.346] 	compiled for 1.21.1.25, module version = 1.0.0
+[    18.346] 	ABI class: X.Org Server Extension, version 10.0
+[    18.346] (II) LoadModule: "modesetting"
+[    18.346] (II) Loading /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/lib/xorg/modules/drivers/modesetting_drv.so
+[    18.346] (II) Module modesetting: vendor="X.Org Foundation"
+[    18.346] 	compiled for 1.21.1.25, module version = 1.21.1
+[    18.346] 	Module class: X.Org Video Driver
+[    18.346] 	ABI class: X.Org Video Driver, version 25.2
+[    18.346] (II) LoadModule: "nvidia"
+[    18.346] (II) Loading /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+[    18.347] (II) Module nvidia: vendor="NVIDIA Corporation"
+[    18.347] 	compiled for 1.16.99.901, module version = 1.0.0
+[    18.347] 	Module class: X.Org Video Driver
+[    18.347] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[    18.347] (II) NVIDIA dlloader X Driver  620.73.04  Sat Nov 14 00:08:55 UTC 2026
+[    18.347] (II) NVIDIA Unified Driver for all Supported NVIDIA GPUs
+[    18.357] (II) modeset(0): using drv /dev/dri/card1
+[    18.357] (II) Loading sub module "fb"
+[    18.357] (II) LoadModule: "fb"
+[    18.357] (II) Module "fb" already built-in
+[    18.357] (II) Loading sub module "wfb"
+[    18.357] (II) LoadModule: "wfb"
+[    18.357] (II) Loading /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/lib/xorg/modules/libwfb.so
+[    18.357] (II) Module wfb: vendor="X.Org Foundation"
+[    18.357] 	compiled for 1.21.1.25, module version = 1.0.0
+[    18.358] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[    18.358] (EE) NVIDIA: Couldn't open libnvidia-allocator.so.1
+[    18.358] (II) modeset(0): Creating default Display subsection in Screen section
+	"Screen-modesetting[0]" for depth/fbbpp 24/32
+[    18.358] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+[    18.358] (==) modeset(0): RGB weight 888
+[    18.358] (==) modeset(0): Default visual is TrueColor
+[    18.358] (II) Loading sub module "glamoregl"
+[    18.358] (II) LoadModule: "glamoregl"
+[    18.358] (II) Loading /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/lib/xorg/modules/libglamoregl.so
+[    18.363] (II) Module glamoregl: vendor="X.Org Foundation"
+[    18.363] 	compiled for 1.21.1.25, module version = 1.0.1
+[    18.363] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[    18.393] (II) modeset(0): glamor: Using OpenGL 4.6 context.
+[    18.393] (II) modeset(0): glamor X acceleration enabled on Mesa Intel(R) Iris(R) Xe Graphics (TGL GT2)
+[    18.393] (II) modeset(0): glamor initialized
+[    18.393] (==) modeset(0): VariableRefresh: disabled
+[    18.393] (==) modeset(0): AsyncFlipSecondaries: disabled
+[    18.393] (II) modeset(0): Output eDP-1 has no monitor section
+[    18.397] (II) modeset(0): Output HDMI-1 has no monitor section
+[    18.397] (II) modeset(0): Output DP-1 has no monitor section
+[    18.397] (II) modeset(0): Output DP-2 has no monitor section
+[    18.398] (II) modeset(0): Output DP-3 has no monitor section
+[    18.398] (II) modeset(0): Output DP-4 has no monitor section
+[    18.398] (II) modeset(0): EDID for output eDP-1
+[    18.398] (II) modeset(0): Manufacturer: BOE  Model: 8a8  Serial#: 0
+[    18.398] (II) modeset(0): Year: 2019  Week: 1
+[    18.398] (II) modeset(0): EDID Version: 1.4
+[    18.398] (II) modeset(0): Digital Display Input
+[    18.398] (II) modeset(0): 6 bits per channel
+[    18.398] (II) modeset(0): Digital interface is DisplayPort
+[    18.398] (II) modeset(0): Max Image Size [cm]: horiz.: 34  vert.: 19
+[    18.398] (II) modeset(0): Gamma: 2.20
+[    18.398] (II) modeset(0): No DPMS capabilities specified
+[    18.398] (II) modeset(0): Supported color encodings: RGB 4:4:4 
+[    18.398] (II) modeset(0): First detailed timing is preferred mode
+[    18.398] (II) modeset(0): Preferred mode is native pixel format and refresh rate
+[    18.398] (II) modeset(0): Display is continuous-frequency
+[    18.398] (II) modeset(0): redX: 0.590 redY: 0.350   greenX: 0.330 greenY: 0.555
+[    18.398] (II) modeset(0): blueX: 0.153 blueY: 0.119   whiteX: 0.313 whiteY: 0.329
+[    18.398] (II) modeset(0): Manufacturer's mask: 0
+[    18.398] (II) modeset(0): Supported detailed timing:
+[    18.398] (II) modeset(0): clock: 142.5 MHz   Image Size:  344 x 194 mm
+[    18.398] (II) modeset(0): h_active: 1920  h_sync: 1968  h_sync_end 2000 h_blank_end 2120 h_border: 0
+[    18.398] (II) modeset(0): v_active: 1080  v_sync: 1083  v_sync_end 1089 v_blanking: 1120 v_border: 0
+[    18.398] (II) modeset(0): Supported detailed timing:
+[    18.398] (II) modeset(0): clock: 95.0 MHz   Image Size:  344 x 194 mm
+[    18.398] (II) modeset(0): h_active: 1920  h_sync: 1968  h_sync_end 2000 h_blank_end 2120 h_border: 0
+[    18.398] (II) modeset(0): v_active: 1080  v_sync: 1083  v_sync_end 1089 v_blanking: 1120 v_border: 0
+[    18.398] (II) modeset(0): Unknown vendor-specific block 2
+[    18.398] (II) modeset(0): EDID (in hex):
+[    18.398] (II) modeset(0): 	00ffffffffffff0009e5a80800000000
+[    18.398] (II) modeset(0): 	011d0104952213780328659759548e27
+[    18.398] (II) modeset(0): 	1e505400000001010101010101010101
+[    18.398] (II) modeset(0): 	010101010101a73780c8703828403020
+[    18.398] (II) modeset(0): 	360058c21000001a1a2580c870382840
+[    18.398] (II) modeset(0): 	3020360058c21000001a000000000000
+[    18.398] (II) modeset(0): 	00000000000000000000000000000002
+[    18.398] (II) modeset(0): 	000d49ff0a3c6e1414246e0000000082
+[    18.398] (II) modeset(0): Printing probed modes for output eDP-1
+[    18.398] (II) modeset(0): Modeline "1920x1080"x60.0  142.47  1920 1968 2000 2120  1080 1083 1089 1120 +hsync -vsync (67.2 kHz eP)
+[    18.398] (II) modeset(0): Modeline "1920x1080"x119.9  266.50  1920 1944 1960 2000  1080 1081 1084 1111 doublescan +hsync -vsync (133.2 kHz d)
+[    18.398] (II) modeset(0): Modeline "1920x1080"x60.0  173.00  1920 2048 2248 2576  1080 1083 1088 1120 -hsync +vsync (67.2 kHz d)
+[    18.398] (II) modeset(0): Modeline "1920x1080"x59.9  138.50  1920 1968 2000 2080  1080 1083 1088 1111 +hsync -vsync (66.6 kHz d)
+[    18.398] (II) modeset(0): Modeline "1920x1080"x40.0   94.98  1920 1968 2000 2120  1080 1083 1089 1120 +hsync -vsync (44.8 kHz e)
+[    18.398] (II) modeset(0): Modeline "1680x1050"x60.0  146.25  1680 1784 1960 2240  1050 1053 1059 1089 -hsync +vsync (65.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "1680x1050"x59.9  119.00  1680 1728 1760 1840  1050 1053 1059 1080 +hsync -vsync (64.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "1400x1050"x60.0  122.00  1400 1488 1640 1880  1050 1052 1064 1082 +hsync +vsync (64.9 kHz d)
+[    18.398] (II) modeset(0): Modeline "1600x900"x120.0  246.00  1600 1728 1900 2200  900 901 904 932 doublescan -hsync +vsync (111.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "1600x900"x119.9  186.50  1600 1624 1640 1680  900 901 904 926 doublescan +hsync -vsync (111.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1600x900"x59.9  118.25  1600 1696 1856 2112  900 903 908 934 -hsync +vsync (56.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1600x900"x59.8   97.50  1600 1648 1680 1760  900 903 908 926 +hsync -vsync (55.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x1024"x60.0  108.00  1280 1328 1440 1688  1024 1025 1028 1066 +hsync +vsync (64.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1400x900"x60.0  103.50  1400 1480 1624 1848  900 903 913 934 -hsync +vsync (56.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1400x900"x59.9   86.50  1400 1448 1480 1560  900 903 913 926 +hsync -vsync (55.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x960"x60.0  108.00  1280 1376 1488 1800  960 961 964 1000 +hsync +vsync (60.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1440x810"x120.0  198.12  1440 1548 1704 1968  810 811 814 839 doublescan -hsync +vsync (100.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "1440x810"x119.9  151.88  1440 1464 1480 1520  810 811 814 833 doublescan +hsync -vsync (99.9 kHz d)
+[    18.398] (II) modeset(0): Modeline "1368x768"x59.9   85.25  1368 1440 1576 1784  768 771 781 798 -hsync +vsync (47.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "1368x768"x59.9   72.25  1368 1416 1448 1528  768 771 781 790 +hsync -vsync (47.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x800"x120.0  174.25  1280 1380 1516 1752  800 801 804 829 doublescan -hsync +vsync (99.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x800"x119.9  134.25  1280 1304 1320 1360  800 801 804 823 doublescan +hsync -vsync (98.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x800"x59.8   83.50  1280 1352 1480 1680  800 803 809 831 -hsync +vsync (49.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x800"x59.9   71.00  1280 1328 1360 1440  800 803 809 823 +hsync -vsync (49.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x720"x120.0  156.12  1280 1376 1512 1744  720 721 724 746 doublescan -hsync +vsync (89.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x720"x120.0  120.75  1280 1304 1320 1360  720 721 724 740 doublescan +hsync -vsync (88.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x720"x59.9   74.50  1280 1344 1472 1664  720 723 728 748 -hsync +vsync (44.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "1280x720"x59.7   63.75  1280 1328 1360 1440  720 723 728 741 +hsync -vsync (44.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x768"x120.1  133.47  1024 1100 1212 1400  768 768 770 794 doublescan -hsync +vsync (95.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x768"x60.0   65.00  1024 1048 1184 1344  768 771 777 806 -hsync -vsync (48.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x720"x120.0  117.00  960 1024 1128 1300  720 720 722 750 doublescan -hsync +vsync (90.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "928x696"x120.1  109.15  928 976 1088 1264  696 696 698 719 doublescan -hsync +vsync (86.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "896x672"x120.0  102.40  896 960 1060 1224  672 672 674 697 doublescan -hsync +vsync (83.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x576"x119.9   98.50  1024 1092 1200 1376  576 577 580 597 doublescan -hsync +vsync (71.6 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x576"x119.9   78.38  1024 1048 1064 1104  576 577 580 592 doublescan +hsync -vsync (71.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x576"x59.9   46.50  1024 1064 1160 1296  576 579 584 599 -hsync +vsync (35.9 kHz d)
+[    18.398] (II) modeset(0): Modeline "1024x576"x59.8   42.00  1024 1072 1104 1184  576 579 584 593 +hsync -vsync (35.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x600"x119.9   96.62  960 1028 1128 1296  600 601 604 622 doublescan -hsync +vsync (74.6 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x600"x120.0   77.00  960 984 1000 1040  600 601 604 617 doublescan +hsync -vsync (74.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x540"x119.9   86.50  960 1024 1124 1288  540 541 544 560 doublescan -hsync +vsync (67.2 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x540"x120.0   69.25  960 984 1000 1040  540 541 544 555 doublescan +hsync -vsync (66.6 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x540"x59.6   40.75  960 992 1088 1216  540 543 548 562 -hsync +vsync (33.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "960x540"x59.8   37.25  960 1008 1040 1120  540 543 548 556 +hsync -vsync (33.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "800x600"x120.0   81.00  800 832 928 1080  600 600 602 625 doublescan +hsync +vsync (75.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "800x600"x60.3   40.00  800 840 968 1056  600 601 605 628 +hsync +vsync (37.9 kHz d)
+[    18.398] (II) modeset(0): Modeline "800x600"x56.2   36.00  800 824 896 1024  600 601 603 625 +hsync +vsync (35.2 kHz d)
+[    18.398] (II) modeset(0): Modeline "840x525"x120.0   73.12  840 892 980 1120  525 526 529 544 doublescan -hsync +vsync (65.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "840x525"x119.8   59.50  840 864 880 920  525 526 529 540 doublescan +hsync -vsync (64.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "864x486"x59.9   32.50  864 888 968 1072  486 489 494 506 -hsync +vsync (30.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "864x486"x59.6   30.50  864 912 944 1024  486 489 494 500 +hsync -vsync (29.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "700x525"x120.0   61.00  700 744 820 940  525 526 532 541 doublescan +hsync +vsync (64.9 kHz d)
+[    18.398] (II) modeset(0): Modeline "800x450"x119.9   59.12  800 848 928 1056  450 451 454 467 doublescan -hsync +vsync (56.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "800x450"x119.6   48.75  800 824 840 880  450 451 454 463 doublescan +hsync -vsync (55.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x512"x120.0   54.00  640 664 720 844  512 512 514 533 doublescan +hsync +vsync (64.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "700x450"x119.9   51.75  700 740 812 924  450 451 456 467 doublescan -hsync +vsync (56.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "700x450"x119.8   43.25  700 724 740 780  450 451 456 463 doublescan +hsync -vsync (55.4 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x480"x120.0   54.00  640 688 744 900  480 480 482 500 doublescan +hsync +vsync (60.0 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x480"x59.9   25.18  640 656 752 800  480 490 492 525 -hsync -vsync (31.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "720x405"x59.5   22.50  720 744 808 896  405 408 413 422 -hsync +vsync (25.1 kHz d)
+[    18.398] (II) modeset(0): Modeline "720x405"x59.0   21.75  720 768 800 880  405 408 413 419 +hsync -vsync (24.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "684x384"x119.8   42.62  684 720 788 892  384 385 390 399 doublescan -hsync +vsync (47.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "684x384"x119.7   36.12  684 708 724 764  384 385 390 395 doublescan +hsync -vsync (47.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x400"x119.8   41.75  640 676 740 840  400 401 404 415 doublescan -hsync +vsync (49.7 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x400"x120.0   35.50  640 664 680 720  400 401 404 411 doublescan +hsync -vsync (49.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x360"x119.7   37.25  640 672 736 832  360 361 364 374 doublescan -hsync +vsync (44.8 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x360"x119.7   31.88  640 664 680 720  360 361 364 370 doublescan +hsync -vsync (44.3 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x360"x59.8   18.00  640 664 720 800  360 363 368 376 -hsync +vsync (22.5 kHz d)
+[    18.398] (II) modeset(0): Modeline "640x360"x59.3   17.75  640 688 720 800  360 363 368 374 +hsync -vsync (22.2 kHz d)
+[    18.399] (II) modeset(0): Modeline "512x384"x120.0   32.50  512 524 592 672  384 385 388 403 doublescan -hsync -vsync (48.4 kHz d)
+[    18.399] (II) modeset(0): Modeline "512x288"x120.0   23.25  512 532 580 648  288 289 292 299 doublescan -hsync +vsync (35.9 kHz d)
+[    18.399] (II) modeset(0): Modeline "512x288"x119.8   21.00  512 536 552 592  288 289 292 296 doublescan +hsync -vsync (35.5 kHz d)
+[    18.399] (II) modeset(0): Modeline "480x270"x119.3   20.38  480 496 544 608  270 271 274 281 doublescan -hsync +vsync (33.5 kHz d)
+[    18.399] (II) modeset(0): Modeline "480x270"x119.6   18.62  480 504 520 560  270 271 274 278 doublescan +hsync -vsync (33.3 kHz d)
+[    18.399] (II) modeset(0): Modeline "400x300"x120.6   20.00  400 420 484 528  300 300 302 314 doublescan +hsync +vsync (37.9 kHz d)
+[    18.399] (II) modeset(0): Modeline "400x300"x112.7   18.00  400 412 448 512  300 300 301 312 doublescan +hsync +vsync (35.2 kHz d)
+[    18.399] (II) modeset(0): Modeline "432x243"x119.8   16.25  432 444 484 536  243 244 247 253 doublescan -hsync +vsync (30.3 kHz d)
+[    18.399] (II) modeset(0): Modeline "432x243"x119.1   15.25  432 456 472 512  243 244 247 250 doublescan +hsync -vsync (29.8 kHz d)
+[    18.399] (II) modeset(0): Modeline "320x240"x120.1   12.59  320 328 376 400  240 245 246 262 doublescan -hsync -vsync (31.5 kHz d)
+[    18.399] (II) modeset(0): Modeline "360x202"x119.0   11.25  360 372 404 448  202 204 206 211 doublescan -hsync +vsync (25.1 kHz d)
+[    18.399] (II) modeset(0): Modeline "360x202"x118.3   10.88  360 384 400 440  202 204 206 209 doublescan +hsync -vsync (24.7 kHz d)
+[    18.399] (II) modeset(0): Modeline "320x180"x119.7    9.00  320 332 360 400  180 181 184 188 doublescan -hsync +vsync (22.5 kHz d)
+[    18.399] (II) modeset(0): Modeline "320x180"x118.6    8.88  320 344 360 400  180 181 184 187 doublescan +hsync -vsync (22.2 kHz d)
+[    18.403] (II) modeset(0): EDID for output HDMI-1
+[    18.403] (II) modeset(0): EDID for output DP-1
+[    18.403] (II) modeset(0): EDID for output DP-2
+[    18.403] (II) modeset(0): EDID for output DP-3
+[    18.403] (II) modeset(0): EDID for output DP-4
+[    18.403] (II) modeset(0): Output eDP-1 connected
+[    18.403] (II) modeset(0): Output HDMI-1 disconnected
+[    18.403] (II) modeset(0): Output DP-1 disconnected
+[    18.403] (II) modeset(0): Output DP-2 disconnected
+[    18.403] (II) modeset(0): Output DP-3 disconnected
+[    18.403] (II) modeset(0): Output DP-4 disconnected
+[    18.403] (II) modeset(0): Using exact sizes for initial modes
+[    18.403] (II) modeset(0): Output eDP-1 using initial mode 1920x1080 +0+0
+[    18.403] (==) modeset(0): Using gamma correction (1.0, 1.0, 1.0)
+[    18.403] (==) modeset(0): DPI set to (96, 96)
+[    18.403] (II) Loading sub module "fb"
+[    18.403] (II) LoadModule: "fb"
+[    18.403] (II) Module "fb" already built-in
+[    18.403] (==) NVIDIA(G0): Depth 24, (==) framebuffer bpp 32
+[    18.403] (==) NVIDIA(G0): RGB weight 888
+[    18.403] (==) NVIDIA(G0): Default visual is TrueColor
+[    18.403] (==) NVIDIA(G0): Using gamma correction (1.0, 1.0, 1.0)
+[    18.403] (**) Option "AllowNVIDIAGpuScreens"
+[    18.403] (**) NVIDIA(G0): Option "SidebandSocketPath" "/run/nvidia-xdriver/"
+[    18.403] (**) NVIDIA(G0): Enabling 2D acceleration
+[    18.403] (II) Loading sub module "glxserver_nvidia"
+[    18.403] (II) LoadModule: "glxserver_nvidia"
+[    18.403] (II) Loading /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/extensions/libglxserver_nvidia.so
+[    18.407] (II) Module glxserver_nvidia: vendor="NVIDIA Corporation"
+[    18.407] 	compiled for 1.16.99.901, module version = 1.0.0
+[    18.407] 	Module class: X.Org Server Extension
+[    18.407] (II) NVIDIA GLX Module  620.73.04  Sat Nov 14 00:08:55 UTC 2026
+[    18.407] (II) NVIDIA: The X server supports PRIME Render Offload.
+[    18.411] (EE) 
+[    18.411] (EE) Backtrace:
+[    18.411] (EE) 0: /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/bin/X (xorg_backtrace+0x75) [0x55eeef078535]
+[    18.411] (EE) 1: /nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/bin/X (0x55eeeef02000+0x17aaca) [0x55eeef07caca]
+[    18.412] (EE) 2: /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6 (0x715d19200000+0x429f0) [0x715d192429f0]
+[    18.412] (EE) 
+[    18.412] (EE) Segmentation fault at address 0x0
+[    18.412] (EE) 
+Fatal server error:
+[    18.412] (EE) Caught signal 11 (Segmentation fault). Server aborting
+[    18.412] (EE) 
+[    18.412] (EE) 
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+[    18.412] (EE) Please also check the log file at "/var/log/X.0.log" for additional information.
+[    18.412] (EE) 
+[    18.425] (EE) Server terminated with error (1). Closing log file.
+== display-manager (this boot, without stack traces)
+[   16.070337] nixos systemd[1]: Starting Display Manager...
+[   16.099405] nixos systemd[1]: Started Display Manager.
+[   16.997771] nixos systemd-coredump[1282]: Process 1246 (X) of user 0 dumped core.
+[   17.009770] nixos systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
+[   17.009812] nixos systemd[1]: display-manager.service: Failed with result 'exit-code'.
+[   17.009999] nixos systemd[1]: display-manager.service: Consumed 183ms CPU time over 939ms wall clock time, 178.1M memory peak, 298.9M read from disk.
+[   17.010048] nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+[   17.010079] nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+[   17.461241] nixos systemd[1]: display-manager.service: Scheduled restart job, restart counter is at 1.
+[   17.463807] nixos systemd[1]: Starting Display Manager...
+[   17.504096] nixos systemd[1]: Started Display Manager.
+[   17.788635] nixos systemd-coredump[1321]: Process 1300 (X) of user 0 dumped core.
+[   17.810738] nixos systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
+[   17.810812] nixos systemd[1]: display-manager.service: Failed with result 'exit-code'.
+[   17.811134] nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+[   17.811169] nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+[   18.262141] nixos systemd[1]: display-manager.service: Scheduled restart job, restart counter is at 2.
+[   18.264914] nixos systemd[1]: Starting Display Manager...
+[   18.317487] nixos systemd[1]: Started Display Manager.
+[   18.589704] nixos systemd-coredump[1359]: Process 1338 (X) of user 0 dumped core.
+[   18.610099] nixos systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
+[   18.610155] nixos systemd[1]: display-manager.service: Failed with result 'exit-code'.
+[   18.610399] nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+[   18.610425] nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+[   19.061525] nixos systemd[1]: display-manager.service: Scheduled restart job, restart counter is at 3.
+[   19.061865] nixos systemd[1]: display-manager.service: Start request repeated too quickly.
+[   19.061878] nixos systemd[1]: display-manager.service: Failed with result 'start-limit-hit'.
+[   19.061970] nixos systemd[1]: Failed to start Display Manager.
+[   19.062281] nixos systemd[1]: display-manager.service: Triggering OnFailure= dependencies.
+[   19.062338] nixos systemd[1]: display-manager.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.
+== X crash backtrace
+these 5 paths will be fetched (14.3 MiB download, 70.5 MiB unpacked):
+  /nix/store/bd7xv1v53nh6zcx63zx1213691rfarjy-boost-1.91.0
+  /nix/store/xy2jdcxiidn2sym1mbzwdr1n1jvhwg59-gdb-17.2
+  /nix/store/avpfivhfvirqzn3v5aj339220yghqnjd-libipt-2.2
+  /nix/store/n6h9k471zk6vg5vspm9m1lvn7vpxkx63-mpfr-4.2.2
+  /nix/store/4233cfal9r0gx1i9b5xdbw7bv0lz7vxs-source-highlight-3.1.9
+copying path '/nix/store/bd7xv1v53nh6zcx63zx1213691rfarjy-boost-1.91.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/avpfivhfvirqzn3v5aj339220yghqnjd-libipt-2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/n6h9k471zk6vg5vspm9m1lvn7vpxkx63-mpfr-4.2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/4233cfal9r0gx1i9b5xdbw7bv0lz7vxs-source-highlight-3.1.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/xy2jdcxiidn2sym1mbzwdr1n1jvhwg59-gdb-17.2' from 'https://cache.nixos.org'...
+                #3  0x0000715d153a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                #4  0x0000715d1535699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                #5  0x0000715d153a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                #6  0x0000715d1929f751 start_thread (libc.so.6 + 0x9f751)
+                #7  0x0000715d1932ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 1355:
+                #0  0x0000715d192a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                #1  0x0000715d1929bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                #2  0x0000715d1929ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                #3  0x0000715d153a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                #4  0x0000715d1535699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                #5  0x0000715d153a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                #6  0x0000715d1929f751 start_thread (libc.so.6 + 0x9f751)
+                #7  0x0000715d1932ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                
+                Stack trace of thread 1356:
+                #0  0x0000715d192a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
+                #1  0x0000715d1929bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
+                #2  0x0000715d1929ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
+                #3  0x0000715d153a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
+                #4  0x0000715d1535699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
+                #5  0x0000715d153a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
+                #6  0x0000715d1929f751 start_thread (libc.so.6 + 0x9f751)
+                #7  0x0000715d1932ba4c __clone3 (libc.so.6 + 0x12ba4c)
+                ELF object binary architecture: AMD x86-64
+
+
+warning: Can't open file anon_inode:i915.gem during file-backed mapping note processing
+
+warning: core file may not match specified executable file.
+[New LWP 1338]
+[New LWP 1354]
+[New LWP 1357]
+[New LWP 1355]
+[New LWP 1356]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libthread_db.so.1".
+Core was generated by `/nix/store/y0y49nqm4h69sb0bai357bpi60268ym1-xorg-server-21.1.25/bin/X -config /nix/store/y357aqrdl63r357wifvdz5zn2naxr7k6-xserver.conf -xkbdir /nix/store/00mpgdrlblwr5jd0w7c4gn00gpkfzdsh-xkeyboard-config-2.49/etc/X11/xkb -logfile /dev/null -verbose 3 -nolisten tcp -terminate -logfile /var/log/X.0.log :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch'.
+Program terminated with signal SIGABRT, Aborted.
+#0  0x0000715d192a18ac in __pthread_kill_implementation () from /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6
+[Current thread is 1 (Thread 0x715d1906fa40 (LWP 1338))]
+[Switching to thread 1 (Thread 0x715d1906fa40 (LWP 1338))]
+#0  0x0000715d192a18ac in __pthread_kill_implementation () from /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6
+#0  0x0000715d192a18ac in __pthread_kill_implementation () from /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6
+#1  0x0000715d192428be in raise () from /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6
+#2  0x0000715d1922943f in abort () from /nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/libc.so.6
+#3  0x000055eeef07fa2a in OsAbort ()
+#4  0x000055eeef086123 in AbortServer ()
+#5  0x000055eeef0872a7 in FatalError ()
+#6  0x000055eeef07cb2c in OsSigHandler ()
+#7  <signal handler called>
+#8  0x0000000000000000 in ?? ()
+#9  0x0000715d1889a975 in ?? () from /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+#10 0x0000715d1883ce4f in ?? () from /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+#11 0x0000715d18876577 in ?? () from /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+#12 0x0000715d18879ec2 in ?? () from /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+#13 0x0000715d18a0bce7 in ?? () from /nix/store/lna8b913a5cspaly806z69nsypjg926r-nvidia-x11-620.73.04-bin/lib/xorg/modules/drivers/nvidia_drv.so
+#14 0x0000258000000000 in ?? ()
+#15 0x0000000000000000 in ?? ()
