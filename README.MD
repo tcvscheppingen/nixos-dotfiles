@@ -41,6 +41,16 @@ A GitHub Action also does this every Saturday and opens a PR; merge it, pull and
 
 No NVIDIA card in the new machine? Drop `./nvidia.nix` from the imports in `configuration.nix`.
 
+## When the desktop won't start
+
+Switch to a text login with Ctrl+Alt+F2, log in and run:
+
+```sh
+~/Projects/dotfiles/scripts/gui-logs.sh
+```
+
+It writes everything useful to `~/gui-logs.txt`. Then reboot, pick the previous generation in the boot menu and have a look at the file.
+
 ## Further reading
 
 - Nix flakes: https://wiki.nixos.org/wiki/Flakes
