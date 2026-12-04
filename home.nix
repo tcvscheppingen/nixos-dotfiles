@@ -14,7 +14,7 @@
       nrs = "sudo nixos-rebuild switch --flake ~/Projects/dotfiles#nixos --impure"; # Set this to the repo path.
       ncg = "sudo nix-collect-garbage -d";
       nso = "sudo nix-store --optimise";
-      nshc = "sudo nix-store --gc";
+      nsgc = "sudo nix-store --gc";
     };
   };
 
@@ -41,7 +41,6 @@
     };
   };
 
-  # Compositor, started as a systemd user service with the graphical session
   services.picom = {
     enable = true;
     backend = "xrender";
