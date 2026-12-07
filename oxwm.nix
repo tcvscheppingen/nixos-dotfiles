@@ -172,9 +172,10 @@ in
         { mods = [ modkey "Shift" ]; key = "Comma"; action = "oxwm.monitor.tag(-1)"; }
         { mods = [ modkey "Shift" ]; key = "Period"; action = "oxwm.monitor.tag(1)"; }
 
-        { mods = [ ]; key = "XF86AudioRaiseVolume"; action = ''oxwm.spawn({ "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+" })''; }
-        { mods = [ ]; key = "XF86AudioLowerVolume"; action = ''oxwm.spawn({ "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-" })''; }
-        { mods = [ ]; key = "XF86AudioMute"; action = ''oxwm.spawn({ "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle" })''; }
+        { mods = [ ]; key = "XF86AudioRaiseVolume"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" })''; }
+        { mods = [ ]; key = "XF86AudioLowerVolume"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" })''; }
+        { mods = [ ]; key = "XF86AudioMute"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" })''; }
+
       ] ++ tagBinds;
 
       chords = [
