@@ -91,6 +91,14 @@ in
           }
           separator
           {
+            kind = "shell";
+            format = "󰕾 {}";
+            command = "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{v = int($2 * 100 + 0.5); print ($3 ~ /MUTED/ ? \\\"muted\\\" : v \\\"%\\\")}'";
+            interval = 1;
+            color = colors.light_blue;
+          }
+          separator
+          {
             kind = "datetime";
             format = "{}";
             date_format = "%b %d - %H:%M";
@@ -163,6 +171,11 @@ in
         { key = "Period"; action = "oxwm.monitor.focus(1)"; }
         { mods = [ modkey "Shift" ]; key = "Comma"; action = "oxwm.monitor.tag(-1)"; }
         { mods = [ modkey "Shift" ]; key = "Period"; action = "oxwm.monitor.tag(1)"; }
+
+        { mods = [ ]; key = "XF86AudioRaiseVolume"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" })''; }
+        { mods = [ ]; key = "XF86AudioLowerVolume"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" })''; }
+        { mods = [ ]; key = "XF86AudioMute"; action = ''oxwm.spawn({ "sh", "-c", "exec /run/current-system/sw/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" })''; }
+
       ] ++ tagBinds;
 
       chords = [
