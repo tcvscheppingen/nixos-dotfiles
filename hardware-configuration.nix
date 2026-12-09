@@ -14,24 +14,26 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-0f8c3c48-1fc6-4d90-be4a-0134bb5f1c68";
+    { device = "/dev/mapper/luks-ac4856be-e166-4ab7-9a85-64fd5976c98e";
       fsType = "ext4";
     };
 
-  boot.initrd.luks.devices."luks-0f8c3c48-1fc6-4d90-be4a-0134bb5f1c68".device = "/dev/disk/by-uuid/0f8c3c48-1fc6-4d90-be4a-0134bb5f1c68";
+  boot.initrd.luks.devices."luks-ac4856be-e166-4ab7-9a85-64fd5976c98e".device = "/dev/disk/by-uuid/ac4856be-e166-4ab7-9a85-64fd5976c98e";
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/AC52-CAB9";
+    { device = "/dev/disk/by-uuid/AE09-DB13";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  # Encrypted swap. The installer puts this line in /etc/nixos/configuration.nix,
-  # so copy it over here after a reinstall.
-  boot.initrd.luks.devices."luks-2d090a0f-57ff-4afe-a60e-3f907a47da7a".device = "/dev/disk/by-uuid/2d090a0f-57ff-4afe-a60e-3f907a47da7a";
+   # Encrypted swap. The installer puts this line in /etc/nixos/configuration.nix,
+   # so copy it over here after a reinstall.
+   boot.initrd.luks.devices."luks-1a93c858-8c3d-4ef1-b379-974ecc46bfb6".device = "/dev/disk/by-uuid/1a93c858-8c3d-4ef1-b379-974ecc46bfb6";
+
+
 
   swapDevices =
-    [ { device = "/dev/mapper/luks-2d090a0f-57ff-4afe-a60e-3f907a47da7a"; }
+    [ { device = "/dev/mapper/luks-1a93c858-8c3d-4ef1-b379-974ecc46bfb6"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
