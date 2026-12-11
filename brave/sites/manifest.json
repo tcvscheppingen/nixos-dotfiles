@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora",
+  "version": "1.0",
+  "description": "Every site in the colours of norway-wallpaper.jpg, in JetBrains Mono, with square corners.",
+  "permissions": ["scripting", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" }
+}

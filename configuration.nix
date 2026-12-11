@@ -6,8 +6,8 @@
     [ # Generated per machine, see "Installing on a fresh machine" in the README
       ./hardware-configuration.nix
       ./nvidia.nix
-      # dwm from DARBS, as a second session next to oxwm
       ./dwm.nix
+      ./lightdm.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -61,8 +61,6 @@
   services.xserver.enable = true;
   # NixOS discards Xorg's log by default; scripts/gui-logs.sh reads this one.
   services.xserver.logFile = "/var/log/X.0.log";
-  services.xserver.displayManager.lightdm.enable = true;
-  services.xserver.windowManager.oxwm.enable = true;
 
   services.blueman.enable = true;
   hardware.bluetooth.enable = true;
@@ -90,17 +88,16 @@
     description = "Thymen van Scheppingen";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	    brave
+	    # Aurora colours for Brave itself and every site, see ./brave
+	    (brave.override { commandLineArgs = "--force-dark-mode --load-extension=${./brave/sites},${./brave/theme}"; })
 	    steam
 	    signal-desktop
-	    alacritty
 	    zed-editor
 	    blueman
 	    thunar
 	    feh
 	    lxqt.screengrab
 	    pavucontrol
-	    fastfetch
 	    rustup
 	    yt-dlp
 	    mpv

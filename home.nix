@@ -1,7 +1,7 @@
 { config, pkgs, ...}:
 
 {
-  imports = [ ./oxwm.nix ];
+  imports = [ ./qutebrowser.nix ];
 
   home.username = "thymen";
   home.homeDirectory = "/home/thymen";
@@ -17,6 +17,39 @@
       ncg = "sudo nix-collect-garbage -d";
       nso = "sudo nix-store --optimise";
       nsgc = "sudo nix-store --gc";
+    };
+    # thymen@nixos ~/Projects λ
+    initExtra = ''
+      PS1='\[\e[36m\]\u@\h\[\e[0m\] \[\e[34m\]\w\[\e[0m\] \[\e[35m\]λ\[\e[0m\] '
+    '';
+  };
+
+  programs.fastfetch = {
+    enable = true;
+    settings = {
+      logo = {
+        source = "nixos";
+        color = { "1" = "blue"; "2" = "cyan"; };
+        padding.right = 3;
+      };
+      display = {
+        separator = "  ";
+        color = { keys = "cyan"; title = "blue"; };
+      };
+      modules = [
+        "title"
+        "separator"
+        { type = "os"; key = "os  "; format = "{pretty-name}"; }
+        { type = "wm"; key = "wm  "; format = "{pretty-name}"; }
+        { type = "terminal"; key = "term"; }
+        { type = "shell"; key = "sh  "; format = "{pretty-name}"; }
+        { type = "custom"; key = "font"; format = "JetBrains Mono Nerd Font"; }
+        { type = "custom"; key = "edit"; format = "helix"; }
+        { type = "custom"; key = "wall"; format = "norway-wallpaper.jpg"; }
+        { type = "custom"; key = "pal "; format = "aurora"; }
+        "break"
+        { type = "colors"; symbol = "circle"; }
+      ];
     };
   };
 
@@ -53,19 +86,6 @@
   services.picom = {
     enable = true;
     backend = "xrender";
-  };
-
-  programs.alacritty = {
-    enable = true;
-    settings = {
-      window.opacity = 0.9;
-      font.normal = {
-         family = "JetBrains Mono Nerd Font";
-         style = "Regular";
-       };
-      font.size = 11.0;
-    };
-    theme = "nord";
   };
 
 programs.zed-editor = {
