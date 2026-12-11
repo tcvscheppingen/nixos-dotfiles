@@ -156,6 +156,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_z,            incrgaps,           {.i = +3 } },
 	{ MODKEY,                       XK_x,            incrgaps,           {.i = -3 } },
 	{ MODKEY,                       XK_b,            togglebar,          {0} },
+	{ MODKEY|ShiftMask,             XK_b,            spawn,              {.v = (const char*[]){ "dmenu-bluetooth", NULL } } },
 	{ MODKEY|ShiftMask,             XK_m,            spawn,              SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; pkill -RTMIN+10 dwmblocks") },
 
 	{ MODKEY,                       XK_Left,         focusmon,           {.i = -1 } },
