@@ -1,5 +1,18 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
+  # Extra boot entry without the NVIDIA driver. The dGPU has no driver,
+  # so runtime PM can put it in D3cold. Check with:
+  #   cat /sys/bus/pci/devices/0000:01:00.0/power_state   (should be D3cold)
+  specialisation.intel-only.configuration = {
+    system.nixos.tags = [ "intel-only" ];
+    services.xserver.videoDrivers = lib.mkForce [ "modesetting" ];
+    boot.blacklistedKernelModules = [ "nouveau" "nvidia" "nvidia_drm" "nvidia_modeset" "nvidia_uvm" ];
+    # Let the kernel power down every NVIDIA PCI function (GPU, HDMI audio, USB-C)
+    services.udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{power/control}="auto"
+    '';
+  };
+
   hardware.graphics.enable = true;
 
   services.xserver.videoDrivers = [ "nvidia" ];
