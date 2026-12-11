@@ -1,25 +1,29 @@
 /* The full theme: every site in the aurora colours, on top of base.css.
- * :where() adds no specificity, so the rules further down win over these. */
+ * :where() adds no specificity, so the rules further down win over these.
+ * svg|* is anything inside an SVG image, without looking at its parents. */
+@namespace svg url(http://www.w3.org/2000/svg);
 
-:not(:where(img, video, canvas, picture, iframe, svg, svg *)) {
+:not(:where(img, video, canvas, picture, iframe, svg|*)) {
   color: var(--aurora-fg) !important;
 }
 
 /* Clear the site's own backgrounds so everything sits on the page colour.
  * Media keep theirs, and so do controls that show their state with colour
- * (checkboxes, switches, sliders, the box a hidden checkbox draws next to
- * it): without it, checked and unchecked look the same. */
-:not(:where(img, video, canvas, picture, iframe, svg, svg *,
+ * (checkboxes, switches, the box drawn next to a hidden checkbox).
+ * A > *, never A *: inside :not() that makes every change slow. */
+:not(:where(img, video, canvas, picture, iframe, svg|*,
     input[type="checkbox"], input[type="radio"], input[type="range"], progress, meter,
     [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="progressbar"],
     [aria-checked], [aria-pressed],
-    [role="checkbox"] *, [role="radio"] *, [role="switch"] *, [role="slider"] *, [role="progressbar"] *,
-    [aria-checked] *, [aria-pressed] *,
+    [role="checkbox"] > *, [role="radio"] > *, [role="switch"] > *, [role="slider"] > *,
+    [role="progressbar"] > *, [aria-checked] > *, [aria-pressed] > *,
     input[type="checkbox"] + *, input[type="radio"] + *,
-    input[type="checkbox"] + * *, input[type="radio"] + * *)) {
+    input[type="checkbox"] + * > *, input[type="radio"] + * > *)) {
   background-color: transparent !important;
   border-color: var(--aurora-bg2) !important;
   box-shadow: none !important;
+  /* Blurring what shows through a now see-through overlay is slow */
+  backdrop-filter: none !important;
 }
 
 html, body {
