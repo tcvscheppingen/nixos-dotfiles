@@ -2,6 +2,8 @@
 
 My NixOS setup. The system is a flake (`flake.nix`) that pulls in `configuration.nix`,
 and Home Manager takes care of my user config in `home.nix`. OXWM lives in `oxwm.nix`.
+dwm, st, dmenu, dwmblocks and slock (from DARBS) are built from `suckless/` by `dwm.nix`,
+together with the scripts their keybinds run (`suckless/bin`). Pick dwm or oxwm in the LightDM session menu.
 Graphics driver notes are in [NVIDIA.md](NVIDIA.md).
 
 ## Rebuilding
