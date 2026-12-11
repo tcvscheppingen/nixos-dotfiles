@@ -90,6 +90,7 @@
 
 programs.zed-editor = {
   enable = true;
+  themes.aurora = ./zed-aurora.json;
 
   userSettings = {
     cli_default_open_behavior = "existing_window";
@@ -111,7 +112,7 @@ programs.zed-editor = {
     theme = {
       mode = "dark";
       light = "One Light";
-      dark = "Nord Darker";
+      dark = "Aurora";
     };
 
     lsp.rust-analyzer.binary.path =
