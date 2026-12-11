@@ -1,15 +1,12 @@
-# dwm, st, dmenu, dwmblocks and slock from DARBS, built from ./suckless,
-# plus the scripts the dwm keybinds call (./suckless/bin).
-# dwm shows up as a second session in LightDM next to oxwm.
-# Edit a config.h in ./suckless and rebuild (nrs) to apply it.
+# The DARBS suckless programs, built from ./suckless. Edit a config.h there
+# and run nrs to apply it.
 { pkgs, ... }:
 
 let
   src = ./suckless;
   freetypeInc = "FREETYPEINC=${pkgs.freetype.dev}/include/freetype2";
 
-  # nixpkgs' own builds, pointed at our sources. `make clean` drops any
-  # objects that were built outside Nix.
+  # `make clean` in case there are object files from a build outside Nix
   dwm = pkgs.dwm.overrideAttrs (old: {
     src = src + "/dwm";
     preBuild = "make clean\n" + (old.preBuild or "");
@@ -41,8 +38,6 @@ let
     '';
   });
 
-  # sysact, maimpick, dmenurecord, displayselect, what they call and the
-  # dwmblocks blocks (sb-*), all in one bin directory on the PATH.
   scripts = pkgs.runCommand "dwm-scripts" { } ''
     mkdir -p $out/bin
     find ${src + "/bin"} -type f -exec cp {} $out/bin/ \;
@@ -52,14 +47,15 @@ in
 {
   services.xserver.windowManager.session = [{
     name = "dwm";
-    # Like DARBS' xinitrc, without what this config already starts
-    # (picom, wallpaper). sysact's "renew dwm" ends dwm with SIGHUP
-    # (exit status 129): start it again so a new build loads and the
-    # windows stay open.
     start = ''
       xsetroot -cursor_name left_ptr
+      # setbg (also run by displayselect) shows what this links to
+      mkdir -p "$HOME/.local/share"
+      ln -sf ${./norway-wallpaper.jpg} "$HOME/.local/share/bg"
+      setbg
       dwmblocks &
       blueman-applet &
+      # "renew dwm" in sysact exits with 129: restart dwm, keeping the windows
       while :; do
         ${dwm}/bin/dwm
         [ $? -eq 129 ] || break
@@ -68,10 +64,9 @@ in
     '';
   }];
 
-  # slock needs the setuid wrapper this sets up
   programs.slock = { enable = true; package = slock; };
 
-  # dwm, dmenu and st fall back to this font for the emoji in sysact and the bar
+  # For the emoji in sysact and the bar
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
   environment.systemPackages = [ dwm st dmenu dwmblocks scripts ] ++ (with pkgs; [

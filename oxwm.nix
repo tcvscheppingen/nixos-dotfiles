@@ -1,10 +1,9 @@
-# OXWM configuration, generated into ~/.config/oxwm/config.lua by the
-# programs.oxwm Home Manager module (from the oxwm flake, see flake.nix).
+# Written to ~/.config/oxwm/config.lua by the oxwm Home Manager module.
 # Options: https://github.com/tonybanters/oxwm/blob/master/hm.nix
 { ... }:
 
 let
-  # Nord colour palette (hex without '#', as the module expects)
+  # Nord, without the '#' (the module adds it)
   colors = {
     fg = "D8DEE9";         # Snow Storm
     red = "BF616A";        # Aurora red
@@ -121,12 +120,7 @@ in
         { match.instance = "gimp"; floating = true; }
       ];
 
-      # NixOS reads the image at ~/.background-image to set the wallpaper
-      # You can also use feh to set the wallpaper at launch.
-      # use `cp ./mountains.png ~/.background-image` to set the wallpaper using NixOS.
-      # autostart = [
-        # "feh --bg-scale ~/Pictures/Wallpapers/mountains.png"
-      # ];
+      # Wallpaper: NixOS shows ~/.background-image, so `cp mountains.png ~/.background-image`.
 
       binds = [
         { key = "Return"; action = "oxwm.spawn_terminal()"; }
@@ -192,8 +186,7 @@ in
       extraConfig = ''
         oxwm.set_floating_position("center")
 
-        -- systray is not a supported block kind in the module.
-        -- set_blocks appends to the existing blocks, so only pass the new one.
+        -- The module has no systray block. set_blocks appends, so only pass the new one.
         oxwm.bar.set_blocks({ oxwm.bar.block.systray({}) })
       '';
     };

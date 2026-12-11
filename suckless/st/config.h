@@ -113,29 +113,30 @@ float alphaUnfocus;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* Steel: neutral greys, cool accents */
-	"#1f1f1f",
-	"#c25d5d",
-	"#6fa392",
-	"#c4a35e",
-	"#5b8fc7",
-	"#8f7fc2",
-	"#5ea7b5",
-	"#c6c6c6",
-	"#5a5a5a",
-	"#d87272",
-	"#84b8a7",
-	"#d6b876",
-	"#74a5da",
-	"#a595d4",
-	"#78bcc9",
-	"#e8e8e8",
+	/* From norway-wallpaper.jpg. It has no warm colors, so red and yellow
+	 * are a rose and a soft gold. */
+	"#1b3454",
+	"#e07a8f",
+	"#5fd4a4",
+	"#e6c88e",
+	"#6e9ecd",
+	"#a47fcb",
+	"#3daeb1",
+	"#cbd6ea",
+	"#4b6385",
+	"#f094a6",
+	"#64fed8",
+	"#f2d9a6",
+	"#8fb8e0",
+	"#c29be0",
+	"#5fd0d0",
+	"#eef3fb",
 	[255] = 0,
 	/* more colors can be added after 255 to use with DefaultXX */
-	"#c6c6c6", /* 256 -> cursor */
-	"#151515", /* 257 -> rev cursor*/
-	"#151515", /* 258 -> bg */
-	"#c6c6c6", /* 259 -> fg */
+	"#64fed8", /* 256 -> cursor */
+	"#0d1b2e", /* 257 -> rev cursor*/
+	"#0d1b2e", /* 258 -> bg */
+	"#cbd6ea", /* 259 -> fg */
 };
 
 

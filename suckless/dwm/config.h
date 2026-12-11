@@ -9,8 +9,7 @@
 /* appearance */
 static const unsigned int borderpx  = 3;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
-/* 10px between windows, 30px at the left and right edges and 10px at the
- * top and bottom */
+/* 30px at the left and right edges, 10px everywhere else */
 static const unsigned int gappih    = 10;       /* horiz inner gap between windows */
 static const unsigned int gappiv    = 10;       /* vert inner gap between windows */
 static const unsigned int gappoh    = 10;       /* horiz outer gap between windows and screen edge */
@@ -26,12 +25,12 @@ static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font:size=10", "Noto Color Emoji:pixelsize=12:antialias=true:autohint=true" };
 
-/* Steel palette: neutral greys and one steel-blue accent */
-static const char bg[]              = "#151515";
-static const char border[]          = "#3a3a3a";
-static const char fg[]              = "#c6c6c6";
-static const char selfg[]           = "#f0f0f0";
-static const char accent[]          = "#3d7ab8";
+/* Colors from norway-wallpaper.jpg */
+static const char bg[]              = "#0d1b2e";
+static const char border[]          = "#1b3454";
+static const char fg[]              = "#cbd6ea";
+static const char selfg[]           = "#0d1b2e";
+static const char accent[]          = "#3daeb1";
 static const char *colors[][3]      = {
 	/*               fg     bg      border */
 	[SchemeNorm] = { fg,    bg,     border },
@@ -106,8 +105,6 @@ static const char *termcmd[]  = { TERMINAL, NULL };
 
 #include <X11/XF86keysym.h>
 
-/* Key bindings, limited to stock dwm, vanitygaps, swallow and stacker, and
- * to the programs of this rice */
 static const Key keys[] = {
 	/* modifier                     key              function            argument */
 	STACKKEYS(MODKEY,                                focus)

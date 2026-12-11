@@ -13,7 +13,7 @@ esac
 volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2> /dev/null) || exit
 sink=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2> /dev/null)
 
-# PipeWire's placeholder when it finds no sound card; see sound-fix
+# PipeWire's placeholder output when it finds no sound card
 case "$sink" in
     *'node.name = "auto_null"'*) echo 'vol dummy'; exit ;;
 esac

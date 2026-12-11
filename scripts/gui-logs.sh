@@ -11,8 +11,7 @@ out="${1:-$HOME/gui-logs.txt}"
 
   echo "== kernel modules"; lsmod | grep -E '^(nvidia|i915|xe) '
 
-  # Xorg's own log, see services.xserver.logFile in configuration.nix.
-  # (EE) lines are errors, (WW) warnings; the end shows where it stopped.
+  # (EE) lines are errors, (WW) warnings
   echo "== Xorg log"
   sudo cat /var/log/X.0.log
 
@@ -20,8 +19,7 @@ out="${1:-$HOME/gui-logs.txt}"
   journalctl -b -u display-manager --no-pager -o short-monotonic \
     | grep -vE '^\s+(#[0-9]+|Stack trace|Module |ELF |$)' | head -100
 
-  # The X server process is named "X". gdb unwinds through the crash
-  # signal handler, which the journal's stack trace stops at.
+  # gdb gets past the crash signal handler, where the journal's trace stops
   echo "== X crash backtrace"
   gdb="$(nix build --no-link --print-out-paths nixpkgs#gdb)/bin/gdb"
   sudo coredumpctl debug --no-pager X --debugger="$gdb" \
