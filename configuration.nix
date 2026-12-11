@@ -89,7 +89,8 @@
 	    steam
 	    signal-desktop
 	    zed-editor
-	    bluetuith
+	    bluetui
+	    dmenu-bluetooth
 	    thunar
 	    feh
 	    lxqt.screengrab
