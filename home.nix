@@ -1,7 +1,7 @@
 { config, pkgs, ...}:
 
 {
-  imports = [ ./qutebrowser.nix ];
+  imports = [ ./qutebrowser.nix ./dunst.nix ];
 
   home.username = "thymen";
   home.homeDirectory = "/home/thymen";
