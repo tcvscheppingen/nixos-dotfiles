@@ -5,6 +5,6 @@ case $BLOCK_BUTTON in
     1) setsid -f "${TERMINAL:-st}" -e htop ;;
 esac
 
-# Used memory as free(1) counts it, in GiB
-awk '/^(MemTotal|MemFree|Buffers|Cached):/ { m[$1] = $2 }
-    END { printf "mem %.1f Gi\n", (m["MemTotal:"] - m["MemFree:"] - m["Buffers:"] - m["Cached:"]) / 1048576 }' /proc/meminfo
+# Used memory as free(1) counts it (total - available), in GiB
+awk '/^(MemTotal|MemAvailable):/ { m[$1] = $2 }
+    END { printf "mem %.1f Gi\n", (m["MemTotal:"] - m["MemAvailable:"]) / 1048576 }' /proc/meminfo
