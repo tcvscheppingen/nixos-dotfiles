@@ -37,6 +37,44 @@ in
     extraConfig = ''
       # A dict, which settings would split into tabs.padding.top etc.
       c.tabs.padding = {"top": 4, "bottom": 4, "left": 8, "right": 8}
+
+      # Page scripts get lost on some navigations, profile scripts don't (qutebrowser#7662).
+      # Modules first imported here are dropped after config.py, so patch one loaded earlier.
+      import sys
+      websettings = sys.modules.get("qutebrowser.config.websettings")
+      if websettings:
+          websettings_init = websettings.init
+
+          def init_with_profile_stylesheet(*args, **kwargs):
+              websettings_init(*args, **kwargs)
+              from PyQt6.QtWebEngineCore import QWebEngineScript
+              from qutebrowser.browser import shared
+              from qutebrowser.browser.webengine import webenginesettings
+              from qutebrowser.config import config as qbconfig
+              from qutebrowser.utils import javascript, resources
+
+              def add_stylesheet(option="content.user_stylesheets"):
+                  if option != "content.user_stylesheets":
+                      return
+                  scripts = webenginesettings.default_profile.scripts()
+                  for old in scripts.find("aurora_stylesheet"):
+                      scripts.remove(old)
+                  script = QWebEngineScript()
+                  script.setName("aurora_stylesheet")
+                  script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+                  script.setWorldId(QWebEngineScript.ScriptWorldId.ApplicationWorld)
+                  script.setRunsOnSubFrames(True)
+                  script.setSourceCode(javascript.wrap_global(
+                      "stylesheet",
+                      resources.read_file("javascript/stylesheet.js"),
+                      javascript.assemble("stylesheet", "set_css", shared.get_user_stylesheet()),
+                  ))
+                  scripts.insert(script)
+
+              add_stylesheet()
+              qbconfig.instance.changed.connect(add_stylesheet)
+
+          websettings.init = init_with_profile_stylesheet
     '';
 
     settings = {
