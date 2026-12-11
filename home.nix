@@ -18,7 +18,6 @@
       nso = "sudo nix-store --optimise";
       nsgc = "sudo nix-store --gc";
     };
-    # thymen@nixos ~/Projects λ
     initExtra = ''
       PS1='\[\e[36m\]\u@\h\[\e[0m\] \[\e[34m\]\w\[\e[0m\] \[\e[35m\]λ\[\e[0m\] '
     '';

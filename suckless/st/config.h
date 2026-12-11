@@ -113,8 +113,6 @@ float alphaUnfocus;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* From norway-wallpaper.jpg. It has no warm colors, so red and yellow
-	 * are a rose and a soft gold. */
 	"#1b3454",
 	"#e07a8f",
 	"#5fd4a4",

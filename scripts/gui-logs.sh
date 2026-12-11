@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Collects logs for when the graphical session won't start.
-# Run it from a text login (Ctrl+Alt+F2), then share the output file.
 out="${1:-$HOME/gui-logs.txt}"
 
 {
@@ -11,7 +9,6 @@ out="${1:-$HOME/gui-logs.txt}"
 
   echo "== kernel modules"; lsmod | grep -E '^(nvidia|i915|xe) '
 
-  # (EE) lines are errors, (WW) warnings
   echo "== Xorg log"
   sudo cat /var/log/X.0.log
 
