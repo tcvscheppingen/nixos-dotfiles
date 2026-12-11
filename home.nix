@@ -14,6 +14,7 @@
     shellAliases = {
       btw = "echo i use nixos btw";
       nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos-dotfiles#nixos";
+      nrb = "sudo nixos-rebuild boot --flake ~/Projects/nixos-dotfiles#nixos";
       ncg = "sudo nix-collect-garbage -d";
       nso = "sudo nix-store --optimise";
       nsgc = "sudo nix-store --gc";
