@@ -1,12 +1,9 @@
-# The DARBS suckless programs, built from ./suckless. Edit a config.h there
-# and run nrs to apply it.
 { pkgs, ... }:
 
 let
   src = ./suckless;
   freetypeInc = "FREETYPEINC=${pkgs.freetype.dev}/include/freetype2";
 
-  # `make clean` in case there are object files from a build outside Nix
   dwm = pkgs.dwm.overrideAttrs (old: {
     src = src + "/dwm";
     preBuild = "make clean\n" + (old.preBuild or "");
@@ -49,7 +46,6 @@ in
     name = "dwm";
     start = ''
       xsetroot -cursor_name left_ptr
-      # setbg (also run by displayselect) shows what this links to
       mkdir -p "$HOME/.local/share"
       ln -sf ${./norway-wallpaper.jpg} "$HOME/.local/share/bg"
       setbg
@@ -66,13 +62,10 @@ in
 
   programs.slock = { enable = true; package = slock; };
 
-  # For the emoji in sysact and the bar
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
   environment.systemPackages = [ dwm st dmenu dwmblocks scripts ] ++ (with pkgs; [
-    # keybinds
     wireplumber pulseaudio playerctl brightnessctl maim
-    # scripts and bar blocks
     xsetroot xset xrandr psmisc bc file libnotify xwallpaper
     xdotool xclip slop ffmpeg pulsemixer htop
   ]);

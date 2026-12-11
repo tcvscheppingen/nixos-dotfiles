@@ -1,5 +1,3 @@
-# Helix in the aurora colours. Each main syntax group gets its own hue so
-# they're easy to tell apart.
 {
   palette = {
     bg = "#0d1b2e";
@@ -24,7 +22,6 @@
     gold = "#e6c88e";
   };
 
-  # Syntax
   "comment" = { fg = "comment"; modifiers = [ "italic" ]; };
   "keyword" = "violet";
   "keyword.directive" = "lilac";
@@ -63,7 +60,6 @@
   "diff.minus" = "rose";
   "diff.delta" = "gold";
 
-  # Editor
   "ui.background" = { bg = "bg"; };
   "ui.text" = "fg";
   "ui.text.focus" = { fg = "white"; modifiers = [ "bold" ]; };

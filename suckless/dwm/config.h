@@ -25,7 +25,6 @@ static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font:size=10", "Noto Color Emoji:pixelsize=12:antialias=true:autohint=true" };
 
-/* Colors from norway-wallpaper.jpg */
 static const char bg[]              = "#0d1b2e";
 static const char border[]          = "#1b3454";
 static const char fg[]              = "#cbd6ea";

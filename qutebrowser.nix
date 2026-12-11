@@ -1,6 +1,3 @@
-# qutebrowser in the aurora colours, with the same site theme as Brave.
-# ,a turns the site theme off and on. Run :adblock-update once after the first
-# rebuild, and now and then to refresh the block lists.
 { pkgs, ... }:
 
 let
@@ -17,9 +14,7 @@ let
   rose = "#e07a8f";
   gold = "#e6c88e";
 
-  # qutebrowser adds stylesheets as part of the page, where the site's own
-  # !important rules win. Nesting the theme in this selector lifts it above
-  # them. @namespace has to stay outside, at the top.
+  # Raises the theme above sites' own !important rules
   namespace = "@namespace svg url(http://www.w3.org/2000/svg);";
   siteTheme = pkgs.writeText "aurora-qutebrowser.css" ''
     ${namespace}
@@ -39,8 +34,8 @@ in
 
     keyBindings.normal.",a" = ''config-cycle content.user_stylesheets ${siteTheme} ""'';
 
-    # A dict option, which settings would split into tabs.padding.top etc.
     extraConfig = ''
+      # A dict, which settings would split into tabs.padding.top etc.
       c.tabs.padding = {"top": 4, "bottom": 4, "left": 8, "right": 8}
     '';
 
@@ -48,10 +43,9 @@ in
       url.start_pages = [ ddg ];
       url.default_page = ddg;
 
-      # A plain path, not a list: ,a cycles between exactly this value and ""
+      # Not a list, or ,a needs two presses
       content.user_stylesheets = "${siteTheme}";
 
-      # Brave's adblock engine with these lists, plus the default host lists
       content.blocking.method = "both";
       content.blocking.adblock.lists = [
         "https://easylist.to/easylist/easylist.txt"

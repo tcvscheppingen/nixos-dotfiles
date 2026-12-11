@@ -3,8 +3,7 @@
 {
 
   imports =
-    [ # Generated per machine, see "Installing on a fresh machine" in the README
-      ./hardware-configuration.nix
+    [ ./hardware-configuration.nix
       ./nvidia.nix
       ./dwm.nix
       ./lightdm.nix
@@ -12,7 +11,6 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Home Manager itself is imported in flake.nix
   home-manager.useUserPackages = true;
   home-manager.useGlobalPkgs = true;
   home-manager.backupFileExtension = "backup";
@@ -59,7 +57,7 @@
   };
 
   services.xserver.enable = true;
-  # NixOS discards Xorg's log by default; scripts/gui-logs.sh reads this one.
+  # Read by scripts/gui-logs.sh
   services.xserver.logFile = "/var/log/X.0.log";
 
   services.blueman.enable = true;
@@ -88,7 +86,6 @@
     description = "Thymen van Scheppingen";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	    # Aurora colours for Brave itself and every site, see ./brave
 	    (brave.override { commandLineArgs = "--force-dark-mode --load-extension=${./brave/sites},${./brave/theme}"; })
 	    steam
 	    signal-desktop
@@ -136,8 +133,6 @@
     enableSSHSupport = true;
   };
 
-  # The release this machine was installed with, not the one it runs.
-  # Don't bump it on upgrades.
   system.stateVersion = "26.05";
 
 }

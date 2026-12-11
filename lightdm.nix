@@ -1,9 +1,6 @@
-# The LightDM login screen in the aurora colours. It's also the lock screen:
-# lockscreen (Mod+Shift+Q -> lock) locks through LightDM.
 { pkgs, ... }:
 
 let
-  # Adwaita's dark theme with the palette of st, dwm and Helix on top
   auroraTheme = pkgs.writeTextDir "share/themes/Aurora/gtk-3.0/gtk.css" ''
     @import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
 

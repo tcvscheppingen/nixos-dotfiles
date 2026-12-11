@@ -1,6 +1,3 @@
-/* What every site gets, web apps in light mode too: square corners,
- * JetBrains Mono, scrollbars and selection in the aurora palette. The prefix
- * keeps a site's own --bg or --fg from replacing these colours. */
 :root {
   --aurora-bg: #0d1b2e;
   --aurora-bg1: #142640;
@@ -20,8 +17,7 @@
   border-radius: 0 !important;
 }
 
-/* Not on ::before and ::after, where icon fonts draw their glyphs (like
- * Tuta's ticks). The classes skip icon fonts on elements themselves. */
+/* Not on ::before/::after or icon classes: icon fonts live there */
 :not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"])) {
   font-family: "JetBrainsMono Nerd Font", monospace !important;
 }
