@@ -1,0 +1,33 @@
+/* What every site gets, web apps in light mode too: square corners,
+ * JetBrains Mono, scrollbars and selection in the aurora palette. The prefix
+ * keeps a site's own --bg or --fg from replacing these colours. */
+:root {
+  --aurora-bg: #0d1b2e;
+  --aurora-bg1: #142640;
+  --aurora-bg2: #1b3454;
+  --aurora-bg3: #28496c;
+  --aurora-fg: #cbd6ea;
+  --aurora-fg-dim: #9aabc9;
+  --aurora-white: #eef3fb;
+  --aurora-teal: #3daeb1;
+  --aurora-mint: #5fd4a4;
+  --aurora-lilac: #c29be0;
+  --aurora-gold: #e6c88e;
+  color-scheme: dark !important;
+}
+
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* Skips icon fonts, which would turn into letters in another font */
+:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"])),
+:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::before,
+:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::after {
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
+
+::selection { background-color: var(--aurora-bg3) !important; color: var(--aurora-white) !important; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; background: var(--aurora-bg) !important; }
+::-webkit-scrollbar-thumb { background: var(--aurora-bg3) !important; }

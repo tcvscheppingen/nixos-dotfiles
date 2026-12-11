@@ -1,9 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Aurora",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Every site in the colours of norway-wallpaper.jpg, in JetBrains Mono, with square corners.",
-  "permissions": ["scripting", "webNavigation"],
+  "permissions": ["scripting", "webNavigation", "storage"],
   "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js" }
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Aurora: switch this site between full, light and off" },
+  "commands": {
+    "next-mode": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Switch this site between full, light and off"
+    }
+  }
 }
