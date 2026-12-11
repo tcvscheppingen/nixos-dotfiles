@@ -19,11 +19,11 @@ let
 
   # qutebrowser adds stylesheets as part of the page, where sites' own
   # !important rules beat ours (Brave adds it as a user stylesheet instead).
-  # Nesting all of aurora.css in this selector lifts every rule above them.
+  # Nesting the whole site theme in this selector lifts every rule above them.
   siteTheme = pkgs.writeText "aurora-qutebrowser.css" ''
     html:not(#_):not(#_) {
     ${builtins.replaceStrings [ ":root {" "html, body {" ] [ "& {" "&, body {" ]
-        (builtins.readFile ./brave/sites/aurora.css)}
+        (builtins.readFile ./brave/sites/base.css + builtins.readFile ./brave/sites/colours.css)}
     }
   '';
 

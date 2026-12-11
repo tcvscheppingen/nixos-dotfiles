@@ -7,8 +7,9 @@ and Home Manager takes care of my user config in `home.nix`.
 dwm, st, dmenu, dwmblocks and slock (from DARBS) are built from `suckless/` by `dwm.nix`,
 together with the scripts their keybinds run (`suckless/bin`).
 The login screen (also the lock screen) is themed in `lightdm.nix`.
-Brave loads two extensions from `brave/`: `theme` colours Brave itself, and `sites` restyles every website
-(`brave/sites/aurora.css`). qutebrowser (`qutebrowser.nix`) uses the same site theme; `,a` turns it off and on.
+Brave loads two extensions from `brave/`: `theme` colours Brave itself, and `sites` restyles every website.
+Web apps that colour their own controls (WhatsApp, Tuta) only get the font and corners; Alt+Shift+D switches
+the current site between the full theme, that light one and off. qutebrowser (`qutebrowser.nix`) uses the same site theme; `,a` turns it off and on.
 Graphics driver notes are in [NVIDIA.md](NVIDIA.md).
 
 ## Rebuilding

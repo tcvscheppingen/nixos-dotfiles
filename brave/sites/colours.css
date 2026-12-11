@@ -1,38 +1,23 @@
-/* Same palette as st, dwm and Helix. The prefix keeps a site's own --bg or
- * --fg from replacing these. */
-:root {
-  --aurora-bg: #0d1b2e;
-  --aurora-bg1: #142640;
-  --aurora-bg2: #1b3454;
-  --aurora-bg3: #28496c;
-  --aurora-fg: #cbd6ea;
-  --aurora-fg-dim: #9aabc9;
-  --aurora-white: #eef3fb;
-  --aurora-teal: #3daeb1;
-  --aurora-mint: #5fd4a4;
-  --aurora-lilac: #c29be0;
-  --aurora-gold: #e6c88e;
-  color-scheme: dark !important;
-}
+/* The full theme: every site in the aurora colours, on top of base.css.
+ * :where() adds no specificity, so the rules further down win over these. */
 
-/* :where() adds no specificity, so the rules further down win over these */
-
-*, *::before, *::after {
-  border-radius: 0 !important;
-}
-
-/* Skips icon fonts, which would turn into letters in another font */
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"])),
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::before,
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::after {
-  font-family: "JetBrainsMono Nerd Font", monospace !important;
+:not(:where(img, video, canvas, picture, iframe, svg, svg *)) {
+  color: var(--aurora-fg) !important;
 }
 
 /* Clear the site's own backgrounds so everything sits on the page colour.
- * Images and video keep theirs. */
-:not(:where(img, video, canvas, picture, iframe, svg, svg *)) {
+ * Media keep theirs, and so do controls that show their state with colour
+ * (checkboxes, switches, sliders, the box a hidden checkbox draws next to
+ * it): without it, checked and unchecked look the same. */
+:not(:where(img, video, canvas, picture, iframe, svg, svg *,
+    input[type="checkbox"], input[type="radio"], input[type="range"], progress, meter,
+    [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="progressbar"],
+    [aria-checked], [aria-pressed],
+    [role="checkbox"] *, [role="radio"] *, [role="switch"] *, [role="slider"] *, [role="progressbar"] *,
+    [aria-checked] *, [aria-pressed] *,
+    input[type="checkbox"] + *, input[type="radio"] + *,
+    input[type="checkbox"] + * *, input[type="radio"] + * *)) {
   background-color: transparent !important;
-  color: var(--aurora-fg) !important;
   border-color: var(--aurora-bg2) !important;
   box-shadow: none !important;
 }
@@ -67,13 +52,17 @@ h1, h2, h3, h4, h5, h6 { color: var(--aurora-white) !important; }
 a:link, a:link * { color: var(--aurora-teal) !important; }
 a:visited, a:visited * { color: var(--aurora-lilac) !important; }
 
-input, textarea, select, button, [role="button"], [role="searchbox"], [contenteditable="true"] {
+:is(input, textarea, select, button, [role="button"], [role="searchbox"], [contenteditable="true"]):not(:where(
+    [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"],
+    [role="switch"], [aria-checked], [aria-pressed])) {
   background-color: var(--aurora-bg1) !important;
   color: var(--aurora-fg) !important;
   border: 1px solid var(--aurora-bg3) !important;
 }
 /* Native widgets ignore colours from a user stylesheet and stay grey */
-button, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]) {
+:is(button, textarea, input):not(:where(
+    [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"],
+    [role="switch"], [aria-checked], [aria-pressed])) {
   appearance: none !important;
 }
 ::placeholder { color: var(--aurora-fg-dim) !important; }
@@ -86,8 +75,3 @@ pre *, code * { background-color: transparent !important; }
 
 mark { background-color: var(--aurora-bg3) !important; color: var(--aurora-gold) !important; }
 th { background-color: var(--aurora-bg1) !important; }
-
-::selection { background-color: var(--aurora-bg3) !important; color: var(--aurora-white) !important; }
-
-::-webkit-scrollbar { width: 10px; height: 10px; background: var(--aurora-bg) !important; }
-::-webkit-scrollbar-thumb { background: var(--aurora-bg3) !important; }
