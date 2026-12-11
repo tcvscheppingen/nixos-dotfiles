@@ -3,14 +3,27 @@
   "name": "Aurora",
   "version": "1.3",
   "description": "Every site in the colours of norway-wallpaper.jpg, in JetBrains Mono, with square corners.",
-  "permissions": ["scripting", "webNavigation", "storage"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Aurora: switch this site between full, light and off" },
+  "permissions": [
+    "scripting",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Aurora: switch this site between full, light and off"
+  },
   "commands": {
     "next-mode": {
-      "suggested_key": { "default": "Alt+Shift+D" },
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
       "description": "Switch this site between full, light and off"
     }
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp/9oGbaxgRbyHRUnl9kVyHNwI8fLK37B8oB+tP2EFYpseXw3sMp7jXdp1bkLp8wrHJ6mojWbyV0a+Ilx7uXvUIDlVND5z4f1Q0G+ToKiNVS+SKS6z77ab1pBHTAp4Q64hxnPUGujsv2lf10KrsNEipr5e+s7ygcsvJc4r/k12eQR1tPeMYnbA5h7cU4vmKkOrqwzeAg1dXT+4TJa8zXXRuOpFnmpZQwyGHDPdeFbnE8K5Y1hk6ZA1fRFUxgEJKfFNGgfC+Ar27EC98NEmf7Ly1bx9ZzGZMC7pyWjBauEqrXeTbkLo6jSrFfVePnyg0mKryT1UzPrVb3bIqbUmNydIwIDAQAB"
 }
