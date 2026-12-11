@@ -60,7 +60,6 @@
   # Read by scripts/gui-logs.sh
   services.xserver.logFile = "/var/log/X.0.log";
 
-  services.blueman.enable = true;
   hardware.bluetooth.enable = true;
 
   services.xserver.xkb = {
@@ -90,7 +89,7 @@
 	    steam
 	    signal-desktop
 	    zed-editor
-	    blueman
+	    bluetuith
 	    thunar
 	    feh
 	    lxqt.screengrab
@@ -106,9 +105,22 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  virtualisation.docker.rootless = {
+  # Compressed swap in RAM, used before the disk swap. Idle pages
+  # (background tabs, etc.) shrink to about a third of their size.
+  zramSwap = {
     enable = true;
-    setSocketVariable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
+  boot.kernel.sysctl."vm.swappiness" = 180;
+
+  # Turn off Brave's built-in extras
+  environment.etc."brave/policies/managed/slim.json".text = builtins.toJSON {
+    BraveRewardsDisabled = true;
+    BraveWalletDisabled = true;
+    BraveVPNDisabled = true;
+    BraveAIChatEnabled = false;
+    TorDisabled = true;
   };
 
   nixpkgs.config.allowUnfree = true;

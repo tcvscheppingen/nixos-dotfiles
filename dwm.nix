@@ -50,7 +50,6 @@ in
       ln -sf ${./norway-wallpaper.jpg} "$HOME/.local/share/bg"
       setbg
       dwmblocks &
-      blueman-applet &
       # "renew dwm" in sysact exits with 129: restart dwm, keeping the windows
       while :; do
         ${dwm}/bin/dwm
