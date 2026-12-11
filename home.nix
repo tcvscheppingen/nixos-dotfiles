@@ -12,7 +12,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      btw = "echo i use nixos btw";
+      ff = "fastfetch";
+      ll = "ls -la";
       nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos-dotfiles#nixos";
       nrb = "sudo nixos-rebuild boot --flake ~/Projects/nixos-dotfiles#nixos";
       ncg = "sudo nix-collect-garbage -d";
@@ -41,8 +42,10 @@
         "separator"
         { type = "os"; key = "os  "; format = "{pretty-name}"; }
         { type = "wm"; key = "wm  "; format = "{pretty-name}"; }
+        { type = "packages"; key = "pack"; }
         { type = "terminal"; key = "term"; }
         { type = "shell"; key = "sh  "; format = "{pretty-name}"; }
+        { type = "memory"; key = "mem "; }
         { type = "custom"; key = "font"; format = "JetBrains Mono Nerd Font"; }
         { type = "custom"; key = "edit"; format = "helix"; }
         { type = "custom"; key = "wall"; format = "norway-wallpaper.jpg"; }
