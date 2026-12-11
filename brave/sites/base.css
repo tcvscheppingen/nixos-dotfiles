@@ -20,10 +20,9 @@
   border-radius: 0 !important;
 }
 
-/* Skips icon fonts, which would turn into letters in another font */
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"])),
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::before,
-:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"]))::after {
+/* Not on ::before and ::after, where icon fonts draw their glyphs (like
+ * Tuta's ticks). The classes skip icon fonts on elements themselves. */
+:not(:where(i, [class*="icon" i], [class*="fa-"], [class*="material-"], [class*="glyph" i], [class*="codicon"])) {
   font-family: "JetBrainsMono Nerd Font", monospace !important;
 }
 

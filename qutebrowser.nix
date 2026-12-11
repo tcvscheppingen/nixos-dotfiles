@@ -17,12 +17,14 @@ let
   rose = "#e07a8f";
   gold = "#e6c88e";
 
-  # qutebrowser adds stylesheets as part of the page, where sites' own
-  # !important rules beat ours (Brave adds it as a user stylesheet instead).
-  # Nesting the whole site theme in this selector lifts every rule above them.
+  # qutebrowser adds stylesheets as part of the page, where the site's own
+  # !important rules win. Nesting the theme in this selector lifts it above
+  # them. @namespace has to stay outside, at the top.
+  namespace = "@namespace svg url(http://www.w3.org/2000/svg);";
   siteTheme = pkgs.writeText "aurora-qutebrowser.css" ''
+    ${namespace}
     html:not(#_):not(#_) {
-    ${builtins.replaceStrings [ ":root {" "html, body {" ] [ "& {" "&, body {" ]
+    ${builtins.replaceStrings [ ":root {" "html, body {" namespace ] [ "& {" "&, body {" "" ]
         (builtins.readFile ./brave/sites/base.css + builtins.readFile ./brave/sites/colours.css)}
     }
   '';
