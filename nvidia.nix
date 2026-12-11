@@ -1,8 +1,5 @@
-# NVIDIA PRIME offload for an Intel + NVIDIA hybrid laptop.
-# The Intel iGPU drives the display; run programs on the NVIDIA GPU with:
-#   nvidia-offload <program>
-#
-# Usage: add ./nvidia.nix to `imports` in configuration.nix.
+# PRIME offload: the Intel GPU drives the display, and
+# `nvidia-offload <program>` runs a program on the NVIDIA GPU.
 { config, pkgs, ... }:
 {
   hardware.graphics.enable = true;
@@ -12,18 +9,11 @@
   hardware.nvidia = {
     modesetting.enable = true;
 
-    # true  = open kernel module, for RTX 20xx / GTX 16xx and newer (Turing+)
-    # false = proprietary module, required for GTX 10xx and older
-    # Check the model with: lspci -s 01:00.0
+    # The open module needs an RTX 20xx / GTX 16xx or newer (lspci -s 01:00.0).
     open = true;
 
-    # If the module fails to build on a very new kernel, try
-    # nvidiaPackages.beta, or use the LTS kernel:
-    #   boot.kernelPackages = pkgs.linuxPackages;
-    #
-    # Pinned to 595 (the stable driver on NixOS 26.05): with 620.73.04, the
-    # stable driver on 26.11, Xorg crashes on startup. Try going back to
-    # `nvidiaPackages.stable` after a later driver update.
+    # Pinned to 595 because Xorg crashes on startup with 620.73.04 (the 26.11
+    # stable driver). Try `nvidiaPackages.stable` again after a driver update.
     package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
       version = "595.112.07";
       sha256_64bit = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
@@ -36,7 +26,7 @@
     nvidiaSettings = true;
 
     powerManagement.enable = true;
-    # Turns the dGPU off when idle (Turing+ only); enable once things work.
+    # Turns the NVIDIA GPU off when idle
     powerManagement.finegrained = true;
 
     prime = {
@@ -44,7 +34,7 @@
         enable = true;
         enableOffloadCmd = true;
       };
-      # From lshw/lspci (hex) converted to decimal: 00:02.0 and 01:00.0
+      # lspci addresses 00:02.0 and 01:00.0, in decimal
       intelBusId = "PCI:0:2:0";
       nvidiaBusId = "PCI:1:0:0";
     };

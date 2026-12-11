@@ -13,7 +13,7 @@
     enable = true;
     shellAliases = {
       btw = "echo i use nixos btw";
-      nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos-dotfiles#nixos"; # Set this to the repo path.
+      nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos-dotfiles#nixos";
       ncg = "sudo nix-collect-garbage -d";
       nso = "sudo nix-store --optimise";
       nsgc = "sudo nix-store --gc";
@@ -27,7 +27,13 @@
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings.theme = "nord";
+    settings.theme = "aurora";
+    themes.aurora = import ./helix-aurora.nix;
+    settings.editor = {
+      # st supports true colour but doesn't set COLORTERM, so Helix can't tell
+      true-color = true;
+      color-modes = true;
+    };
 
     languages = {
       language-server.rust-analyzer = {

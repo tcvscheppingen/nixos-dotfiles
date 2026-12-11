@@ -9,8 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # No `follows` here: oxwm builds with zig_0_16 from its own nixos-unstable
-    # pin, which stable nixpkgs may not have.
+    # No `follows`: oxwm needs a zig that only its own nixpkgs pin has.
     oxwm.url = "github:tonybanters/oxwm";
   };
 
@@ -19,14 +18,12 @@
       system = "x86_64-linux";
       modules = [
         ./configuration.nix
-        # Builds the oxwm window manager from the same source as the HM module.
-        # nixpkgs ships its own oxwm module declaring the same options, so
-        # disable that one to avoid a "already declared" conflict.
+        # nixpkgs has its own oxwm module with the same options; disable it
+        # so they don't clash.
         oxwm.nixosModules.default
         { disabledModules = [ "services/x11/window-managers/oxwm.nix" ]; }
         home-manager.nixosModules.home-manager
         {
-          # Makes programs.oxwm available in home.nix
           home-manager.sharedModules = [ oxwm.homeManagerModules.default ];
         }
       ];
