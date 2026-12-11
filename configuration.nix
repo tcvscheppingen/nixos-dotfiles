@@ -7,6 +7,8 @@
       # Replace with the generated one after a reinstall.
       ./hardware-configuration.nix
       ./nvidia.nix
+      # dwm and st from DARBS, as a second session next to oxwm
+      ./dwm.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -108,7 +110,6 @@
 	    steam
 	    signal-desktop
 	    alacritty
-	    dmenu
 	    zed-editor
 	    blueman
 	    thunar
