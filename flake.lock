@@ -37,45 +37,10 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "oxwm": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1796853105,
-        "narHash": "sha256-60MP5N0wadXwNBJJxqdWud9Qly2J0s8qE3ktkErQrRs=",
-        "owner": "tonybanters",
-        "repo": "oxwm",
-        "rev": "b2ac6faa909424715c170bcf3907a224e2b763d7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tonybanters",
-        "repo": "oxwm",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs",
-        "oxwm": "oxwm"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

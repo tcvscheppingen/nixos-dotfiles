@@ -1,6 +1,5 @@
-# Helix theme in the colours of norway-wallpaper.jpg, like st, dwm and dmenu.
-# Every main syntax group gets its own hue, so keywords, functions, strings,
-# types, constants and fields are easy to tell apart.
+# Helix in the aurora colours. Each main syntax group gets its own hue so
+# they're easy to tell apart.
 {
   palette = {
     bg = "#0d1b2e";

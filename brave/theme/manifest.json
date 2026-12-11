@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Aurora theme",
+  "version": "1.0",
+  "description": "Brave's tabs, toolbar and address bar in the colours of norway-wallpaper.jpg.",
+  "theme": {
+    "colors": {
+      "frame": [13, 27, 46],
+      "frame_inactive": [13, 27, 46],
+      "frame_incognito": [27, 21, 46],
+      "frame_incognito_inactive": [27, 21, 46],
+      "background_tab": [13, 27, 46],
+      "background_tab_inactive": [13, 27, 46],
+      "tab_background_text": [154, 171, 201],
+      "tab_background_text_inactive": [111, 132, 168],
+      "tab_text": [238, 243, 251],
+      "toolbar": [27, 52, 84],
+      "toolbar_text": [203, 214, 234],
+      "toolbar_button_icon": [203, 214, 234],
+      "bookmark_text": [203, 214, 234],
+      "omnibox_background": [13, 27, 46],
+      "omnibox_text": [203, 214, 234],
+      "ntp_background": [13, 27, 46],
+      "ntp_text": [203, 214, 234],
+      "ntp_link": [61, 174, 177],
+      "ntp_header": [27, 52, 84],
+      "button_background": [27, 52, 84]
+    }
+  }
+}

@@ -1,9 +1,14 @@
 # NixOS Config
 
+![dwm with qutebrowser, fastfetch and Helix in the aurora colours](screenshot.png)
+
 My NixOS setup. The system is a flake (`flake.nix`) that pulls in `configuration.nix`,
-and Home Manager takes care of my user config in `home.nix`. OXWM lives in `oxwm.nix`.
+and Home Manager takes care of my user config in `home.nix`.
 dwm, st, dmenu, dwmblocks and slock (from DARBS) are built from `suckless/` by `dwm.nix`,
-together with the scripts their keybinds run (`suckless/bin`). Pick dwm or oxwm in the LightDM session menu.
+together with the scripts their keybinds run (`suckless/bin`).
+The login screen (also the lock screen) is themed in `lightdm.nix`.
+Brave loads two extensions from `brave/`: `theme` colours Brave itself, and `sites` restyles every website
+(`brave/sites/aurora.css`). qutebrowser (`qutebrowser.nix`) uses the same site theme; `,a` turns it off and on.
 Graphics driver notes are in [NVIDIA.md](NVIDIA.md).
 
 ## Rebuilding
@@ -15,7 +20,7 @@ sudo nixos-rebuild switch --flake .#nixos
 ```
 
 Flakes only see files git knows about, so `git add` new files before building.
-To update nixpkgs, Home Manager and oxwm, run `nix flake update`, rebuild and commit `flake.lock`.
+To update nixpkgs and Home Manager, run `nix flake update`, rebuild and commit `flake.lock`.
 A GitHub Action also does this every Saturday and opens a PR; merge it, pull and run `nrs`.
 
 ## Installing on a fresh machine
@@ -40,7 +45,7 @@ A GitHub Action also does this every Saturday and opens a PR; merge it, pull and
    ```sh
    sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake .#nixos
    ```
-5. Commit the new hardware config, reboot and log in to OXWM.
+5. Commit the new hardware config, reboot and log in to dwm.
 
 No NVIDIA card in the new machine? Drop `./nvidia.nix` from the imports in `configuration.nix`.
 
