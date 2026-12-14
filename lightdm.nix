@@ -7,7 +7,7 @@
       clock-format = "%a %d %b  %H:%M";
       indicators = [ "~host" "~spacer" "~clock" "~spacer" "~session" "~power" ];
       extraConfig = ''
-        font-name = JetBrainsMono Nerd Font 11
+        font-name = Libertinus Sans 11
         user-background = false
       '';
     };
