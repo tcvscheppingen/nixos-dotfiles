@@ -9,9 +9,12 @@ case $BLOCK_BUTTON in
 	6) setsid -f "$TERMINAL" -e "$EDITOR" "$0" ;;
 esac
 
-free="$(free --mebi)"
-free="${free#*Mem:}"
+# free="$(free --mebi)"
+# free="${free#*Mem:}"
 
-set -- $free
+# set -- $free
 
-printf "🧠%2.2fGiB/%2.2fGiB\n" "$(( $2 * 100 / 1024 ))e-2" "$(( $1 * 100 / 1024 ))e-2"
+# printf "🧠%2.2fGiB/%2.2fGiB\n" "$(( $2 * 100 / 1024 ))e-2" "$(( $1 * 100 / 1024 ))e-2"
+
+awk '/^(MemTotal|MemFree|Buffers|Cached):/ { m[$1] = $2 }
+    END { printf "🧠 %.1f Gi\n", (m["MemTotal:"] - m["MemFree:"] - m["Buffers:"] - m["Cached:"]) / 1048576 }' /proc/meminfo

@@ -83,6 +83,7 @@
     description = "Thymen van Scheppingen";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
+      zathura
       brave
       qutebrowser
 	    steam

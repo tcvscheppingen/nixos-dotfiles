@@ -28,4 +28,4 @@ case 1 in
 	* ) printf "🔇\n"; exit ;;
 esac
 
-printf "%s%d%%\n" "$icon" "$vol"
+printf "%s %d%%\n" "$icon" "$vol"
