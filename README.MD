@@ -55,4 +55,5 @@ Edit the aliases to match the location of the repo if you cloned it in a differe
 ## Graphics card
 
 The configuration has enabled the NVIDIA open drivers by default. It creates two boot entries for each Nix generation: one with the driver and one without.  
+If you have a pre-turing generation card (RTX 20xx or GTX 16xx) set `open = true;` to `open = false;` in `nvidia.nix`.  
 If you don't have an NVIDIA graphics card, you can drop the import from `configuration.nix`
