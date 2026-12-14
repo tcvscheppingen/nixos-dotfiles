@@ -30,8 +30,6 @@
    # so copy it over here after a reinstall.
    boot.initrd.luks.devices."luks-1a93c858-8c3d-4ef1-b379-974ecc46bfb6".device = "/dev/disk/by-uuid/1a93c858-8c3d-4ef1-b379-974ecc46bfb6";
 
-
-
   swapDevices =
     [ { device = "/dev/mapper/luks-1a93c858-8c3d-4ef1-b379-974ecc46bfb6"; }
     ];

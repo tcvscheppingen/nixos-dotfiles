@@ -1,7 +1,7 @@
 { config, pkgs, ...}:
 
 {
-  imports = [ ./qutebrowser.nix ./dunst.nix ];
+  imports = [ ./dunst.nix ];
 
   home.username = "thymen";
   home.homeDirectory = "/home/thymen";
@@ -48,8 +48,8 @@
         { type = "memory"; key = "mem "; }
         { type = "custom"; key = "font"; format = "JetBrains Mono Nerd Font"; }
         { type = "custom"; key = "edit"; format = "helix"; }
-        { type = "custom"; key = "wall"; format = "norway-wallpaper.jpg"; }
-        { type = "custom"; key = "pal "; format = "aurora"; }
+        { type = "custom"; key = "wall"; format = "thiemeyer_road_to_samarkand.jpg"; }
+        { type = "custom"; key = "pal "; format = "gruvbox"; }
         "break"
         { type = "colors"; symbol = "circle"; }
       ];
@@ -63,10 +63,8 @@
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings.theme = "aurora";
-    themes.aurora = import ./helix-aurora.nix;
+    settings.theme = "gruvbox";
     settings.editor = {
-      # st supports true colour but doesn't set COLORTERM, so Helix can't tell
       true-color = true;
       color-modes = true;
     };
@@ -76,7 +74,26 @@
         command = "/run/current-system/sw/bin/rust-analyzer";
         config.cargo.features = "all";
       };
+      language-server.clangd.command = "/run/current-system/sw/bin/clangd";
+      language-server.nil.command = "/run/current-system/sw/bin/nil";
+      language-server.astro-ls = {
+        command = "/run/current-system/sw/bin/astro-ls";
+        args = [ "--stdio" ];
+        config.typescript.tsdk = "${pkgs.typescript}/lib/node_modules/typescript/lib";
+      };
       language = [
+        {
+          name = "c";
+          language-servers = [ "clangd" ];
+        }
+        {
+          name = "nix";
+          language-servers = [ "nil" ];
+        }
+        {
+          name = "astro";
+          language-servers = [ "astro-ls" ];
+        }
         {
           name = "rust";
           formatter.command = "/run/current-system/sw/bin/rustfmt";
@@ -93,7 +110,7 @@
 
 programs.zed-editor = {
   enable = true;
-  themes.aurora = ./zed-aurora.json;
+  extensions = [ "nix" "astro" ];
 
   userSettings = {
     cli_default_open_behavior = "existing_window";
@@ -109,17 +126,30 @@ programs.zed-editor = {
     };
 
     icon_theme = "Zed (Default)";
-    ui_font_size = 15.0;
-    buffer_font_size = 14.0;
+    ui_font_size = 13.0;
+    buffer_font_size = 12.0;
 
     theme = {
       mode = "dark";
       light = "One Light";
-      dark = "Aurora";
+      dark = "Gruvbox Dark";
     };
 
     lsp.rust-analyzer.binary.path =
       "/run/current-system/sw/bin/rust-analyzer";
+    lsp.clangd.binary.path =
+      "/run/current-system/sw/bin/clangd";
+    lsp.nil.binary.path =
+      "/run/current-system/sw/bin/nil";
+    lsp.astro-language-server = {
+      binary = {
+        path = "/run/current-system/sw/bin/astro-ls";
+        arguments = [ "--stdio" ];
+      };
+      initialization_options.typescript.tsdk =
+        "${pkgs.typescript}/lib/node_modules/typescript/lib";
+    };
+    languages.Nix.language_servers = [ "nil" "!nixd" ];
   };
 };
 

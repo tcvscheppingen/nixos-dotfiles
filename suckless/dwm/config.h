@@ -25,15 +25,17 @@ static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font:size=10", "Noto Color Emoji:pixelsize=12:antialias=true:autohint=true" };
 
-static const char bg[]              = "#0d1b2e";
-static const char border[]          = "#1b3454";
-static const char fg[]              = "#cbd6ea";
-static const char selfg[]           = "#0d1b2e";
-static const char accent[]          = "#3daeb1";
+/* LARBS colours */
+static const char normbgcolor[]     = "#222222";
+static const char normbordercolor[] = "#444444";
+static const char normfgcolor[]     = "#bbbbbb";
+static const char selfgcolor[]      = "#eeeeee";
+static const char selbordercolor[]  = "#770000";
+static const char selbgcolor[]      = "#005577";
 static const char *colors[][3]      = {
-	/*               fg     bg      border */
-	[SchemeNorm] = { fg,    bg,     border },
-	[SchemeSel]  = { selfg, accent, accent },
+	/*               fg           bg           border   */
+	[SchemeNorm] = { normfgcolor, normbgcolor, normbordercolor },
+	[SchemeSel]  = { selfgcolor,  selbgcolor,  selbordercolor  },
 };
 
 /* tagging */

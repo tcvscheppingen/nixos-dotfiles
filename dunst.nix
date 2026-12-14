@@ -7,7 +7,6 @@
       global = {
         font = "JetBrainsMono Nerd Font 10";
         origin = "top-right";
-        # Inside dwm's gaps, below the bar
         offset = "(30, 34)";
         width = 350;
         gap_size = 10;

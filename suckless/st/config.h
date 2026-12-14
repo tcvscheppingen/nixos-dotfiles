@@ -113,28 +113,28 @@ float alphaUnfocus;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	"#1b3454",
-	"#e07a8f",
-	"#5fd4a4",
-	"#e6c88e",
-	"#6e9ecd",
-	"#a47fcb",
-	"#3daeb1",
-	"#cbd6ea",
-	"#4b6385",
-	"#f094a6",
-	"#64fed8",
-	"#f2d9a6",
-	"#8fb8e0",
-	"#c29be0",
-	"#5fd0d0",
-	"#eef3fb",
+	"#282828", /* hard contrast: #1d2021 / soft contrast: #32302f */
+	"#cc241d",
+	"#98971a",
+	"#d79921",
+	"#458588",
+	"#b16286",
+	"#689d6a",
+	"#a89984",
+	"#928374",
+	"#fb4934",
+	"#b8bb26",
+	"#fabd2f",
+	"#83a598",
+	"#d3869b",
+	"#8ec07c",
+	"#ebdbb2",
 	[255] = 0,
 	/* more colors can be added after 255 to use with DefaultXX */
-	"#64fed8", /* 256 -> cursor */
-	"#0d1b2e", /* 257 -> rev cursor*/
-	"#0d1b2e", /* 258 -> bg */
-	"#cbd6ea", /* 259 -> fg */
+	"#add8e6", /* 256 -> cursor */
+	"#555555", /* 257 -> rev cursor*/
+	"#282828", /* 258 -> bg */
+	"#ebdbb2", /* 259 -> fg */
 };
 
 

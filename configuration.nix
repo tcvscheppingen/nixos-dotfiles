@@ -57,8 +57,6 @@
   };
 
   services.xserver.enable = true;
-  # Read by scripts/gui-logs.sh
-  services.xserver.logFile = "/var/log/X.0.log";
 
   hardware.bluetooth.enable = true;
 
@@ -85,15 +83,13 @@
     description = "Thymen van Scheppingen";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-	    (brave.override { commandLineArgs = "--force-dark-mode --load-extension=${./brave/sites},${./brave/theme}"; })
+      brave
 	    steam
 	    signal-desktop
 	    zed-editor
 	    bluetui
-	    dmenu-bluetooth
 	    thunar
 	    feh
-	    lxqt.screengrab
 	    pavucontrol
 	    rustup
 	    yt-dlp
@@ -106,8 +102,6 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  # Compressed swap in RAM, used before the disk swap. Idle pages
-  # (background tabs, etc.) shrink to about a third of their size.
   zramSwap = {
     enable = true;
     algorithm = "zstd";
@@ -115,7 +109,6 @@
   };
   boot.kernel.sysctl."vm.swappiness" = 180;
 
-  # Turn off Brave's built-in extras
   environment.etc."brave/policies/managed/slim.json".text = builtins.toJSON {
     BraveRewardsDisabled = true;
     BraveWalletDisabled = true;
@@ -136,6 +129,9 @@
      rustc
      stdenv.cc
 	   clang-tools
+	   nil
+	   astro-language-server
+	   typescript
 	   ueberzugpp
    ];
 
