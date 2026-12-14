@@ -29,9 +29,12 @@
     enable = true;
     settings = {
       logo = {
-        source = "nixos";
+        source = "nixos_old_small";
+        type = "builtin";
         color = { "1" = "blue"; "2" = "cyan"; };
         padding.right = 3;
+        padding.top = 2;
+        padding.left = 3;
       };
       display = {
         separator = "  ";
@@ -46,7 +49,7 @@
         { type = "terminal"; key = "term"; }
         { type = "shell"; key = "sh  "; format = "{pretty-name}"; }
         { type = "memory"; key = "mem "; }
-        { type = "custom"; key = "font"; format = "JetBrains Mono Nerd Font"; }
+        { type = "custom"; key = "font"; format = "Noto Sans Mono"; }
         { type = "custom"; key = "edit"; format = "helix"; }
         { type = "custom"; key = "wall"; format = "thiemeyer_road_to_samarkand.jpg"; }
         { type = "custom"; key = "pal "; format = "gruvbox"; }

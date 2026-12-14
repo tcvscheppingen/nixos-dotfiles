@@ -84,6 +84,7 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       brave
+      qutebrowser
 	    steam
 	    signal-desktop
 	    zed-editor
@@ -100,7 +101,16 @@
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
+    noto-fonts
+    libertinus
+    font-awesome
   ];
+  # The aliases from LARBS's fonts.conf
+  fonts.fontconfig.defaultFonts = {
+    monospace = [ "Noto Sans Mono" "Libertinus Mono" ];
+    sansSerif = [ "Libertinus Sans" ];
+    serif = [ "Libertinus Serif" ];
+  };
 
   zramSwap = {
     enable = true;

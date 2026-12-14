@@ -66,6 +66,6 @@ in
   environment.systemPackages = [ dwm st dmenu dwmblocks scripts ] ++ (with pkgs; [
     wireplumber pulseaudio playerctl brightnessctl maim
     xsetroot xset xrandr psmisc bc file libnotify xwallpaper
-    xdotool xclip slop ffmpeg pulsemixer htop
+    xdotool xclip slop ffmpeg pulsemixer htop calcurse
   ]);
 }
