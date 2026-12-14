@@ -59,6 +59,18 @@
     };
   };
 
+  services.redshift = {
+    enable = true;
+    temperature = {
+      day = 6500;
+      night = 3000;
+    };
+    provider = "manual";
+    latitude = 52.043;
+    longitude = 5.677;
+    
+  };
+
   home.packages = with pkgs; [
     bat
   ];
