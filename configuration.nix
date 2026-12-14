@@ -100,7 +100,6 @@
   };
 
   fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
     noto-fonts
     libertinus
     font-awesome
