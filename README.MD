@@ -1,33 +1,32 @@
 # NixOS Config
 
-![dwm with qutebrowser, fastfetch and Helix in the aurora colours](screenshot.png)
+![dwm with qutebrowser, fastfetch and Helix in the LARBS theme](screenshot.png)
 
-My NixOS setup. The system is a flake (`flake.nix`) that pulls in `configuration.nix`,
-and Home Manager takes care of my user config in `home.nix`.
-dwm, st, dmenu, dwmblocks and slock (from DARBS) are built from `suckless/` by `dwm.nix`,
-together with the scripts their keybinds run (`suckless/bin`).
-The login screen (also the lock screen) is themed in `lightdm.nix`.
-Brave loads two extensions from `brave/`: `theme` colours Brave itself, and `sites` restyles every website.
-Web apps that colour their own controls (WhatsApp, Tuta) only get the font and corners; Alt+Shift+D switches
-the current site between the full theme, that light one and off. qutebrowser (`qutebrowser.nix`) uses the same site theme; `,a` turns it off and on, and `:adblock-update` (once after the first rebuild) fetches the block lists.
-Graphics driver notes are in [NVIDIA.md](NVIDIA.md).
+My NixOS setup. The configuration makes use of `configuration.nix`, Home Manager and Flakes.
+The theme is styled after Voidrice/LARBS by [Luke Smith](https://github.com/LukeSmithxyz) with some tweaks here and there.
 
 ## Rebuilding
 
-From the repo (or just run `nrs`, which points at `~/Projects/dotfiles`):
+Use the following command from the cloned repo directory to rebuild the config:
 
 ```sh
 sudo nixos-rebuild switch --flake .#nixos
 ```
 
-Flakes only see files git knows about, so `git add` new files before building.
-To update nixpkgs and Home Manager, run `nix flake update`, rebuild and commit `flake.lock`.
-A GitHub Action also does this every Saturday and opens a PR; merge it, pull and run `nrs`.
+There is an alias for this command called `nrs`.  
+You can also use the following to rebuild the config and apply at the next boot:
+
+```sh
+sudo nixos-rebuild boot --flake .#nixos
+```
+
+Or use the `nrb` alias. Check `home.nix` for additional aliases. Aliases assume the repo is cloned in `~/Projects/`.  
+Edit the aliases to match the location of the repo if you cloned it in a different directory.
+
 
 ## Installing on a fresh machine
 
-1. Install NixOS with the graphical installer. Use `thymen` as the username, `nixos` as
-   the hostname and pick "No desktop".
+1. Install NixOS
 2. Grab git and clone the repo:
    ```sh
    nix-shell -p git
@@ -41,15 +40,19 @@ A GitHub Action also does this every Saturday and opens a PR; merge it, pull and
    ```
    The installer puts the encrypted swap line in its own `configuration.nix`. Paste the
    line from the `grep` back into `hardware-configuration.nix`, where the old one was.
-   Don't skip this step: the build works fine with old UUIDs, but the system won't boot.
-4. Flakes aren't enabled yet, so turn them on for the first build:
+   **Don't skip this step: the build works fine with old UUIDs, but the system won't boot.**
+4. Replace the username and hostname with your own username and hostname in `home.nix` and `configuration.nix`.
+5. Flakes aren't enabled yet, so turn them on for the first build:
    ```sh
-   sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake .#nixos
+   sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild boot --flake .#nixos
    ```
-5. Commit the new hardware config, reboot and log in to dwm.
+6. Copy the wallpaper so NixOS sets it as the wallpaper:
+   ```sh
+   cp ./thiemeyer_road_to_samarkand.jpg ~/.background-image
+   ```
+7. Commit the new hardware config, reboot and log in to dwm.
 
-No NVIDIA card in the new machine? Drop `./nvidia.nix` from the imports in `configuration.nix`.
+## Graphics card
 
-## Further reading
-
-- Nix flakes: https://wiki.nixos.org/wiki/Flakes
+The configuration has enabled the NVIDIA open drivers by default. It creates two boot entries for each Nix generation: one with the driver and one without.  
+If you don't have an NVIDIA graphics card, you can drop the import from `configuration.nix`
