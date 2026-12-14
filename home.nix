@@ -54,7 +54,7 @@
         { type = "custom"; key = "wall"; format = "thiemeyer_road_to_samarkand.jpg"; }
         { type = "custom"; key = "pal "; format = "gruvbox"; }
         "break"
-        { type = "colors"; symbol = "circle"; }
+        { type = "colors"; symbol = "square"; }
       ];
     };
   };
