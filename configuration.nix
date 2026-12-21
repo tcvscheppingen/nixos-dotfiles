@@ -78,8 +78,6 @@
     pulse.enable = true;
   };
 
-  services.xserver.desktopManager.xfce.enable = true;
-
   users.users."thymen" = {
     isNormalUser = true;
     description = "Thymen van Scheppingen";
