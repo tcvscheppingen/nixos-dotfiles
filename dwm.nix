@@ -42,30 +42,59 @@ let
   '';
 in
 {
-  services.xserver.windowManager.session = [{
-    name = "dwm";
-    start = ''
-      xsetroot -cursor_name left_ptr
-      mkdir -p "$HOME/.local/share"
-      ln -sf ${./thiemeyer_road_to_samarkand.jpg} "$HOME/.local/share/bg"
-      setbg
-      dwmblocks &
-      # "renew dwm" in sysact exits with 129: restart dwm, keeping the windows
-      while :; do
-        ${dwm}/bin/dwm
-        [ $? -eq 129 ] || break
-      done &
-      waitPID=$!
-    '';
-  }];
+  services.xserver.windowManager.session = [
+    {
+      name = "dwm";
+      start = ''
+        xsetroot -cursor_name left_ptr
+        mkdir -p "$HOME/.local/share"
+        ln -sf ${./thiemeyer_road_to_samarkand.jpg} "$HOME/.local/share/bg"
+        setbg
+        dwmblocks &
+        # "renew dwm" in sysact exits with 129: restart dwm, keeping the windows
+        while :; do
+          ${dwm}/bin/dwm
+          [ $? -eq 129 ] || break
+        done &
+        waitPID=$!
+      '';
+    }
+  ];
 
-  programs.slock = { enable = true; package = slock; };
+  programs.slock = {
+    enable = true;
+    package = slock;
+  };
 
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
-  environment.systemPackages = [ dwm st dmenu dwmblocks scripts ] ++ (with pkgs; [
-    wireplumber pulseaudio playerctl brightnessctl maim
-    xsetroot xset xrandr psmisc bc file libnotify xwallpaper
-    xdotool xclip slop ffmpeg pulsemixer htop calcurse
+  environment.systemPackages = [
+    dwm
+    st
+    dmenu
+    dwmblocks
+    scripts
+  ]
+  ++ (with pkgs; [
+    wireplumber
+    pulseaudio
+    playerctl
+    brightnessctl
+    maim
+    xsetroot
+    xset
+    xrandr
+    psmisc
+    bc
+    file
+    libnotify
+    xwallpaper
+    xdotool
+    xclip
+    slop
+    ffmpeg
+    pulsemixer
+    htop
+    calcurse
   ]);
 }

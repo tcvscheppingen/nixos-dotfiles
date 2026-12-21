@@ -1,4 +1,4 @@
-{ config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
   imports = [ ./dunst.nix ];
@@ -7,7 +7,10 @@
   home.homeDirectory = "/home/thymen";
   home.stateVersion = "26.05";
 
-  home.sessionPath = [ "$HOME/.local/bin" ];
+  home.sessionPath = [
+    "$HOME/.cargo/bin"
+    "$HOME/.local/bin"
+  ];
 
   programs.bash = {
     enable = true;
@@ -31,30 +34,76 @@
       logo = {
         source = "nixos_old_small";
         type = "builtin";
-        color = { "1" = "blue"; "2" = "cyan"; };
+        color = {
+          "1" = "blue";
+          "2" = "cyan";
+        };
         padding.right = 3;
         padding.top = 2;
         padding.left = 3;
       };
       display = {
         separator = "  ";
-        color = { keys = "cyan"; title = "blue"; };
+        color = {
+          keys = "cyan";
+          title = "blue";
+        };
       };
       modules = [
         "title"
         "separator"
-        { type = "os"; key = "os  "; format = "{pretty-name}"; }
-        { type = "wm"; key = "wm  "; format = "{pretty-name}"; }
-        { type = "packages"; key = "pack"; }
-        { type = "terminal"; key = "term"; }
-        { type = "shell"; key = "sh  "; format = "{pretty-name}"; }
-        { type = "memory"; key = "mem "; }
-        { type = "custom"; key = "font"; format = "Noto Sans Mono"; }
-        { type = "custom"; key = "edit"; format = "helix"; }
-        { type = "custom"; key = "wall"; format = "thiemeyer_road_to_samarkand.jpg"; }
-        { type = "custom"; key = "pal "; format = "gruvbox"; }
+        {
+          type = "os";
+          key = "os  ";
+          format = "{pretty-name}";
+        }
+        {
+          type = "wm";
+          key = "wm  ";
+          format = "{pretty-name}";
+        }
+        {
+          type = "packages";
+          key = "pack";
+        }
+        {
+          type = "terminal";
+          key = "term";
+        }
+        {
+          type = "shell";
+          key = "sh  ";
+          format = "{pretty-name}";
+        }
+        {
+          type = "memory";
+          key = "mem ";
+        }
+        {
+          type = "custom";
+          key = "font";
+          format = "Noto Sans Mono";
+        }
+        {
+          type = "custom";
+          key = "edit";
+          format = "helix";
+        }
+        {
+          type = "custom";
+          key = "wall";
+          format = "thiemeyer_road_to_samarkand.jpg";
+        }
+        {
+          type = "custom";
+          key = "pal ";
+          format = "gruvbox";
+        }
         "break"
-        { type = "colors"; symbol = "square"; }
+        {
+          type = "colors";
+          symbol = "square";
+        }
       ];
     };
   };
@@ -68,7 +117,7 @@
     provider = "manual";
     latitude = 52.043;
     longitude = 5.677;
-    
+
   };
 
   home.packages = with pkgs; [
@@ -104,6 +153,8 @@
         {
           name = "nix";
           language-servers = [ "nil" ];
+          formatter.command = "/run/current-system/sw/bin/nixfmt";
+          auto-format = true;
         }
         {
           name = "astro";
@@ -123,49 +174,51 @@
     backend = "xrender";
   };
 
-programs.zed-editor = {
-  enable = true;
-  extensions = [ "nix" "astro" ];
+  programs.zed-editor = {
+    enable = true;
+    extensions = [
+      "nix"
+      "astro"
+    ];
 
-  userSettings = {
-    cli_default_open_behavior = "existing_window";
+    userSettings = {
+      cli_default_open_behavior = "existing_window";
 
-    markdown_preview.font_size = 11.0;
-    agent_buffer_font_size = 11.0;
-    terminal.font_size = 11.0;
+      markdown_preview.font_size = 11.0;
+      agent_buffer_font_size = 11.0;
+      terminal.font_size = 11.0;
 
-    telemetry = {
-      diagnostics = false;
-      metrics = false;
-      anthropic_retention = false;
-    };
-
-    icon_theme = "Zed (Default)";
-    ui_font_size = 12.0;
-    buffer_font_size = 11.0;
-
-    theme = {
-      mode = "dark";
-      light = "One Light";
-      dark = "Gruvbox Dark";
-    };
-
-    lsp.rust-analyzer.binary.path =
-      "/run/current-system/sw/bin/rust-analyzer";
-    lsp.clangd.binary.path =
-      "/run/current-system/sw/bin/clangd";
-    lsp.nil.binary.path =
-      "/run/current-system/sw/bin/nil";
-    lsp.astro-language-server = {
-      binary = {
-        path = "/run/current-system/sw/bin/astro-ls";
-        arguments = [ "--stdio" ];
+      telemetry = {
+        diagnostics = false;
+        metrics = false;
+        anthropic_retention = false;
       };
-      initialization_options.typescript.tsdk =
-        "${pkgs.typescript}/lib/node_modules/typescript/lib";
+
+      icon_theme = "Zed (Default)";
+      ui_font_size = 12.0;
+      buffer_font_size = 11.0;
+
+      theme = {
+        mode = "dark";
+        light = "One Light";
+        dark = "Gruvbox Dark";
+      };
+
+      lsp.rust-analyzer.binary.path = "/run/current-system/sw/bin/rust-analyzer";
+      lsp.clangd.binary.path = "/run/current-system/sw/bin/clangd";
+      lsp.nil.binary.path = "/run/current-system/sw/bin/nil";
+      lsp.astro-language-server = {
+        binary = {
+          path = "/run/current-system/sw/bin/astro-ls";
+          arguments = [ "--stdio" ];
+        };
+        initialization_options.typescript.tsdk = "${pkgs.typescript}/lib/node_modules/typescript/lib";
+      };
+      languages.Nix.language_servers = [
+        "nil"
+        "!nixd"
+      ];
     };
-    languages.Nix.language_servers = [ "nil" "!nixd" ];
   };
-};
 
 }

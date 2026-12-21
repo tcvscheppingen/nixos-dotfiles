@@ -2,14 +2,17 @@
 
 {
 
-  imports =
-    [ ./hardware-configuration.nix
-      ./nvidia.nix
-      ./dwm.nix
-      ./lightdm.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+    ./nvidia.nix
+    ./dwm.nix
+    ./lightdm.nix
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   home-manager.useUserPackages = true;
   home-manager.useGlobalPkgs = true;
@@ -81,23 +84,26 @@
   users.users."thymen" = {
     isNormalUser = true;
     description = "Thymen van Scheppingen";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       xfce4-whiskermenu-plugin
       zathura
       brave
       qutebrowser
-	    steam
-	    signal-desktop
-	    zed-editor
-	    bluetui
-	    thunar
-	    feh
-	    pavucontrol
-	    rustup
-	    yt-dlp
-	    mpv
-	    yazi
+      steam
+      signal-desktop
+      zed-editor
+      bluetui
+      thunar
+      feh
+      pavucontrol
+      rustup
+      yt-dlp
+      mpv
+      yazi
     ];
   };
 
@@ -109,7 +115,10 @@
   ];
   # The aliases from LARBS's fonts.conf
   fonts.fontconfig.defaultFonts = {
-    monospace = [ "Noto Sans Mono" "Libertinus Mono" ];
+    monospace = [
+      "Noto Sans Mono"
+      "Libertinus Mono"
+    ];
     sansSerif = [ "Libertinus Sans" ];
     serif = [ "Libertinus Serif" ];
   };
@@ -132,20 +141,21 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-     vim
-     wget
-     gnumake
-     rust-analyzer
-     rustfmt
-     cargo
-     rustc
-     stdenv.cc
-	   clang-tools
-	   nil
-	   astro-language-server
-	   typescript
-	   ueberzugpp
-   ];
+    vim
+    wget
+    gnumake
+    rust-analyzer
+    rustfmt
+    cargo
+    rustc
+    stdenv.cc
+    clang-tools
+    nil
+    astro-language-server
+    typescript
+    nixfmt
+    ueberzugpp
+  ];
 
   programs.git.enable = true;
 

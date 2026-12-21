@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Only in the default entry, not in the nvidia specialisation
@@ -10,7 +15,13 @@ in
   # Default boot entry: Intel only. The dGPU has no driver, so runtime PM
   # can put it in D3cold. Check with:
   #   cat /sys/bus/pci/devices/0000:01:00.0/power_state   (should be D3cold)
-  boot.blacklistedKernelModules = intelOnly [ "nouveau" "nvidia" "nvidia_drm" "nvidia_modeset" "nvidia_uvm" ];
+  boot.blacklistedKernelModules = intelOnly [
+    "nouveau"
+    "nvidia"
+    "nvidia_drm"
+    "nvidia_modeset"
+    "nvidia_uvm"
+  ];
   # Let the kernel power down every NVIDIA PCI function (GPU, HDMI audio, USB-C)
   services.udev.extraRules = intelOnly ''
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{power/control}="auto"
