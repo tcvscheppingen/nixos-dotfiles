@@ -78,11 +78,14 @@
     pulse.enable = true;
   };
 
+  services.xserver.desktopManager.xfce.enable = true;
+
   users.users."thymen" = {
     isNormalUser = true;
     description = "Thymen van Scheppingen";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
+      xfce4-whiskermenu-plugin
       zathura
       brave
       qutebrowser

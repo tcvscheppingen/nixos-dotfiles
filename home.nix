@@ -130,9 +130,9 @@ programs.zed-editor = {
   userSettings = {
     cli_default_open_behavior = "existing_window";
 
-    markdown_preview.font_size = 12.0;
-    agent_buffer_font_size = 12.0;
-    terminal.font_size = 12.0;
+    markdown_preview.font_size = 11.0;
+    agent_buffer_font_size = 11.0;
+    terminal.font_size = 11.0;
 
     telemetry = {
       diagnostics = false;
@@ -141,8 +141,8 @@ programs.zed-editor = {
     };
 
     icon_theme = "Zed (Default)";
-    ui_font_size = 13.0;
-    buffer_font_size = 12.0;
+    ui_font_size = 12.0;
+    buffer_font_size = 11.0;
 
     theme = {
       mode = "dark";
