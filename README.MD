@@ -1,9 +1,8 @@
 # NixOS Config
 
-![dwm with qutebrowser, fastfetch and Helix in the LARBS theme](screenshot.png)
+![dwm with qutebrowser, fastfetch and Helix](screenshot.png)
 
 My NixOS setup. The configuration makes use of `configuration.nix`, Home Manager and Flakes.
-The theme is styled after Voidrice/LARBS by [Luke Smith](https://github.com/LukeSmithxyz) with some tweaks here and there.
 
 ## Rebuilding
 
@@ -48,7 +47,7 @@ Edit the aliases to match the location of the repo if you cloned it in a differe
    ```
 6. Copy the wallpaper so NixOS sets it as the wallpaper:
    ```sh
-   cp ./thiemeyer_road_to_samarkand.jpg ~/.background-image
+   cp ./rainy-city.png ~/.background-image
    ```
 7. Commit the new hardware config, reboot and log in to dwm.
 

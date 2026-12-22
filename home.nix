@@ -92,12 +92,12 @@
         {
           type = "custom";
           key = "wall";
-          format = "thiemeyer_road_to_samarkand.jpg";
+          format = "rainy-city.png";
         }
         {
           type = "custom";
           key = "pal ";
-          format = "gruvbox";
+          format = "nord";
         }
         "break"
         {
@@ -127,7 +127,7 @@
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings.theme = "gruvbox";
+    settings.theme = "nord";
     settings.editor = {
       true-color = true;
       color-modes = true;
@@ -184,9 +184,9 @@
     userSettings = {
       cli_default_open_behavior = "existing_window";
 
-      markdown_preview.font_size = 11.0;
-      agent_buffer_font_size = 11.0;
-      terminal.font_size = 11.0;
+      markdown_preview.font_size = 13.0;
+      agent_buffer_font_size = 13.0;
+      terminal.font_size = 13.0;
 
       telemetry = {
         diagnostics = false;
@@ -195,13 +195,13 @@
       };
 
       icon_theme = "Zed (Default)";
-      ui_font_size = 12.0;
-      buffer_font_size = 11.0;
+      ui_font_size = 13.0;
+      buffer_font_size = 13.0;
 
       theme = {
         mode = "dark";
         light = "One Light";
-        dark = "Gruvbox Dark";
+        dark = "Nord Dark";
       };
 
       lsp.rust-analyzer.binary.path = "/run/current-system/sw/bin/rust-analyzer";

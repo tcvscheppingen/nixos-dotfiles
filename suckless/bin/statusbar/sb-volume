@@ -22,10 +22,10 @@ vol="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 vol="$(IFS=.; set -- ${vol#Volume: }; printf "%.0f" "$1$2")"
 
 case 1 in
-	$((vol >= 70)) ) icon="🔊" ;;
-	$((vol >= 30)) ) icon="🔉" ;;
-	$((vol >= 1)) ) icon="🔈" ;;
-	* ) printf "🔇\n"; exit ;;
+	$((vol >= 70)) ) icon="" ;;
+	$((vol >= 30)) ) icon="" ;;
+	$((vol >= 1)) ) icon="" ;;
+	* ) printf "\n"; exit ;;
 esac
 
 printf "%s %d%%\n" "$icon" "$vol"

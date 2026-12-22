@@ -2,7 +2,7 @@
 {
   services.xserver.displayManager.lightdm = {
     enable = true;
-    background = ./thiemeyer_road_to_samarkand.jpg;
+    background = ./rainy-city.png;
     greeters.gtk = {
       clock-format = "%a %d %b  %H:%M";
       indicators = [
