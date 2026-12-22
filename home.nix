@@ -82,7 +82,7 @@
         {
           type = "custom";
           key = "font";
-          format = "Noto Sans Mono";
+          format = "JetBrainsMono Nerd Font";
         }
         {
           type = "custom";
