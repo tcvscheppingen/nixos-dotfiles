@@ -141,8 +141,10 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    vim
+    ripgrep
+    nodejs_22
     wget
+    neovim
     gnumake
     rust-analyzer
     rustfmt
