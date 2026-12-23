@@ -22,6 +22,8 @@
       ncg = "sudo nix-collect-garbage -d";
       nso = "sudo nix-store --optimise";
       nsgc = "sudo nix-store --gc";
+      gp = "git push";
+      gu = "git add -u";
     };
     initExtra = ''
       PS1='\[\e[1;31m\][\[\e[33m\]\u\[\e[32m\]@\[\e[34m\]\H \[\e[35m\]\w\[\e[31m\]]\[\e[39m\]λ\[\e[0m\] '
