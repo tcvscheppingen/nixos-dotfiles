@@ -47,7 +47,7 @@ Edit the aliases to match the location of the repo if you cloned it in a differe
    ```
 6. Copy the wallpaper so NixOS sets it as the wallpaper:
    ```sh
-   cp ./rainy-city.png ~/.background-image
+   cp ./Wallpapers/rainy-city.png ~/.background-image
    ```
 7. Commit the new hardware config, reboot and log in to dwm.
 
@@ -65,4 +65,5 @@ This config contains multiple themes:
 
 Each theme has their own git branch.  
 Use `git checkout <theme name>`, rebuild with `nrs` then log in to DWM again to switch the theme.  
+Don't forget to copy the wallpaper to `~/.background-image`
 The default Nord theme is in the `main` branch.
