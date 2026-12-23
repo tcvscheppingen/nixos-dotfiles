@@ -1,5 +1,23 @@
 { config, pkgs, ... }:
 
+  let
+    miffyLogo = pkgs.writeText "miffy.txt" ''
+    ⢀⡴⠶⢶⡀⠀⠀⠀⣠⡴⢦⡀⠀⠀⠀
+⠀⠀⠀⡞⠀⠀⠀⢻⠀⠀⣰⠋⠀⠀⢹⡄⠀⠀
+⠀⠀⢸⡇⠀⠀⠀⠈⡇⠀⡟⠀⠀⠀⢸⠇⠀⠀
+⠀⠀⢸⡇⠀⠀⠀⠀⣇⢸⡇⠀⠀⠀⢸⠃⠀⠀
+⠀⠀⠘⡇⠀⠀⠀⠀⡇⢸⠀⠀⠀⠀⡞⠀⠀⠀
+⠀⠀⠀⣹⠀⠀⠀⠀⠛⠛⠀⠀⠀⠼⣅⠀⠀⠀
+⠀⣠⠞⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢳⡀⠀
+⣰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡄
+⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡇
+⣯⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠀⣴⠀⠀⠀⢸⠇
+⠹⣄⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⣠⠟⠀
+⠀⠙⠦⣤⣀⠀⠀⠛⠛⠂⠀⢀⣀⡤⠞⠃⠀⠀
+⠀⠀⠀⠀⠉⠉⠉⠛⠛⠉⠉⠉⠁⠀⠀⠀⠀⠀
+    '';
+  in
+
 {
   imports = [ ./dunst.nix ];
 
@@ -34,8 +52,8 @@
     enable = true;
     settings = {
       logo = {
-        source = "nixos_old_small";
-        type = "builtin";
+        source = "${miffyLogo}";
+        type = "file-raw";
         color = {
           "1" = "blue";
           "2" = "cyan";
@@ -47,8 +65,8 @@
       display = {
         separator = "  ";
         color = {
-          keys = "cyan";
-          title = "blue";
+          keys = "green";
+          title = "yellow";
         };
       };
       modules = [
@@ -94,12 +112,12 @@
         {
           type = "custom";
           key = "wall";
-          format = "rainy-city.png";
+          format = "miffy-clay.png";
         }
         {
           type = "custom";
           key = "pal ";
-          format = "nord";
+          format = "miffy";
         }
         "break"
         {

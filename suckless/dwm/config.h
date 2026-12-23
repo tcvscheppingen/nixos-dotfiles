@@ -23,12 +23,12 @@ static const int showsystray        = 1;        /* 0 means no systray */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font:size=10", "Noto Color Emoji:pixelsize=12:antialias=true:autohint=true" };
-static const char normbgcolor[]     = "#222222";
+static const char normbgcolor[]     = "#202221";
 static const char normbordercolor[] = "#3b4252";
 static const char normfgcolor[]     = "#bbbbbb";
 static const char selfgcolor[]      = "#e5e9f0";
-static const char selbordercolor[]  = "#ebcb8b";
-static const char selbgcolor[]      = "#81a1c1";
+static const char selbordercolor[]  = "#ffc80b";
+static const char selbgcolor[]      = "#005599";
 static const char *colors[][3]      = {
 	/*               fg           bg           border   */
 	[SchemeNorm] = { normfgcolor, normbgcolor, normbordercolor },

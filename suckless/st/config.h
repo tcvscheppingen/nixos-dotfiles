@@ -107,31 +107,31 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha = 0.85;
+float alpha = 0.8;
 float alphaOffset = 0.0;
 float alphaUnfocus;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
 	/* 8 normal colors */
-	"#3b4252", /* black   */
-	"#bf616a", /* red     */
-	"#a3be8c", /* green   */
-	"#ebcb8b", /* yellow  */
-	"#81a1c1", /* blue    */
-	"#b48ead", /* magenta */
-	"#88c0d0", /* cyan    */
+	"#202221", /* black   */
+	"#f26522", /* red     */
+	"#00712a", /* green   */
+	"#ffc80b", /* yellow  */
+	"#005599", /* blue    */
+	"#D84A8A", /* magenta */
+	"#42B8C4", /* cyan    */
 	"#e5e9f0", /* white   */
 
 	/* 8 bright colors */
-	"#4c566a", /* black   */
-	"#bf616a", /* red     */
-	"#a3be8c", /* green   */
-	"#ebcb8b", /* yellow  */
-	"#81a1c1", /* blue    */
-	"#b48ead", /* magenta */
-	"#8fbcbb", /* cyan    */
-	"#eceff4", /* white   */
+	"#202221", /* black   */
+	"#f26522", /* red     */
+	"#00712a", /* green   */
+	"#ffc80b", /* yellow  */
+	"#005599", /* blue    */
+	"#D84A8A", /* magenta */
+	"#42B8C4", /* cyan    */
+	"#e5e9f0", /* white   */
 	[255] = 0,
 	/* more colors can be added after 255 to use with DefaultXX */
 	"#add8e6", /* 256 -> cursor */
@@ -149,7 +149,7 @@ unsigned int defaultfg = 259;
 unsigned int defaultbg = 258;
 unsigned int defaultcs = 256;
 unsigned int defaultrcs = 257;
-unsigned int background = 258;
+unsigned int background = 257;
 
 /*
  * Default shape of cursor
