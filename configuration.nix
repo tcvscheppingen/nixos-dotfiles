@@ -89,7 +89,6 @@
       "wheel"
     ];
     packages = with pkgs; [
-      xfce4-whiskermenu-plugin
       zathura
       brave
       qutebrowser
@@ -100,8 +99,6 @@
       thunar
       feh
       pavucontrol
-      rustup
-      yt-dlp
       mpv
       yazi
     ];
@@ -152,7 +149,9 @@
     rustc
     stdenv.cc
     clang-tools
+    yt-dlp
     nil
+    rustup
     astro-language-server
     typescript
     nixfmt
