@@ -94,7 +94,7 @@
         {
           type = "custom";
           key = "wall";
-          format = "rainy-city.png";
+          format = "cozy_nord.png";
         }
         {
           type = "custom";
