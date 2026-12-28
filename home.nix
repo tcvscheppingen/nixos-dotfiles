@@ -176,14 +176,10 @@
     backend = "xrender";
   };
 
-  programs.zed-editor = {
+  programs.gram = {
     enable = true;
-    extensions = [
-      "nix"
-      "astro"
-    ];
 
-    userSettings = {
+    settings = {
       cli_default_open_behavior = "existing_window";
 
       markdown_preview.font_size = 13.0;
@@ -199,12 +195,6 @@
       icon_theme = "Zed (Default)";
       ui_font_size = 13.0;
       buffer_font_size = 13.0;
-
-      theme = {
-        mode = "dark";
-        light = "One Light";
-        dark = "Nord Dark";
-      };
 
       lsp.rust-analyzer.binary.path = "/run/current-system/sw/bin/rust-analyzer";
       lsp.clangd.binary.path = "/run/current-system/sw/bin/clangd";
