@@ -62,6 +62,7 @@ If you don't have an NVIDIA graphics card, you can drop the import from `configu
 This config contains multiple themes:
 - Nord, this is the default.
 - Miffy, this is more of a joke than a serious theme
+- Gruvbox
 
 Each theme has their own git branch.  
 Use `git checkout <theme name>`, rebuild with `nrs` then log in to DWM again to switch the theme.  
