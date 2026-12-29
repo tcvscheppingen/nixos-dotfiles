@@ -89,17 +89,17 @@
         {
           type = "custom";
           key = "edit";
-          format = "helix";
+          format = "neovim";
         }
         {
           type = "custom";
           key = "wall";
-          format = "cozy_nord.png";
+          format = "View_from_Kersal_Moor.jpg";
         }
         {
           type = "custom";
           key = "pal ";
-          format = "nord";
+          format = "gruvbox";
         }
         "break"
         {
@@ -129,7 +129,7 @@
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings.theme = "nord";
+    settings.theme = "gruvbox";
     settings.editor = {
       true-color = true;
       color-modes = true;

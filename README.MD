@@ -47,7 +47,7 @@ Edit the aliases to match the location of the repo if you cloned it in a differe
    ```
 6. Copy the wallpaper so NixOS sets it as the wallpaper:
    ```sh
-   cp ./Wallpapers/cozy_nord.png ~/.background-image
+   cp ./Wallpapers/View_from_Kersal_Moor.jpg ~/.background-image
    ```
 7. Commit the new hardware config, reboot and log in to dwm.
 

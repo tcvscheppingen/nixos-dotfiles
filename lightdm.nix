@@ -2,7 +2,7 @@
 {
   services.xserver.displayManager.lightdm = {
     enable = true;
-    background = ./Wallpapers/cozy_nord.png;
+    background = ./Wallpapers/View_from_Kersal_Moor.jpg;
     greeters.gtk = {
       clock-format = "%a %d %b  %H:%M";
       indicators = [
