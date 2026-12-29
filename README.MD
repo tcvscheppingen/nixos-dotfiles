@@ -68,3 +68,4 @@ Each theme has their own git branch.
 Use `git checkout <theme name>`, rebuild with `nrs` then log in to DWM again to switch the theme.  
 Don't forget to copy the wallpaper to `~/.background-image`  
 >The default Nord theme is in the `main` branch.
+>Use the branch switcher on the top of the page to change the preview screenshot in this README.
