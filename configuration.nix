@@ -6,7 +6,6 @@
     ./hardware-configuration.nix
     ./nvidia.nix
     ./dwm.nix
-    ./lightdm.nix
   ];
 
   nix.settings.experimental-features = [
@@ -60,6 +59,7 @@
   };
 
   services.xserver.enable = true;
+  services.displayManager.ly.enable = true;
 
   hardware.bluetooth.enable = true;
 
