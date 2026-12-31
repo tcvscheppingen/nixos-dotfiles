@@ -56,16 +56,3 @@ Edit the aliases to match the location of the repo if you cloned it in a differe
 The configuration has enabled the NVIDIA open drivers by default. It creates two boot entries for each Nix generation: one with the driver and one without.  
 If you have a pre-turing generation card (RTX 20xx or GTX 16xx) set `open = true;` to `open = false;` in `nvidia.nix`.  
 If you don't have an NVIDIA graphics card, you can drop the import from `configuration.nix`
-
-## Themes
-
-This config contains multiple themes:
-- Nord, this is the default.
-- Miffy, this is more of a joke than a serious theme
-- Gruvbox
-
-Each theme has their own git branch.  
-Use `git checkout <theme name>`, rebuild with `nrs` then log in to DWM again to switch the theme.  
-Don't forget to copy the wallpaper to `~/.background-image`  
->The default Nord theme is in the `main` branch.
->Use the branch switcher on the top of the page to change the preview screenshot in this README.

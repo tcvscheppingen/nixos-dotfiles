@@ -94,7 +94,7 @@
         {
           type = "custom";
           key = "wall";
-          format = "View_from_Kersal_Moor.jpg";
+          format = "thiemeyer_road_to_samarkand.jpg";
         }
         {
           type = "custom";

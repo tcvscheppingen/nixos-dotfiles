@@ -48,7 +48,7 @@ in
       start = ''
         xsetroot -cursor_name left_ptr
         mkdir -p "$HOME/.local/share"
-        ln -sf ${./Wallpapers/View_from_Kersal_Moor.jpg} "$HOME/.local/share/bg"
+        ln -sf ${./Wallpapers/thiemeyer_road_to_samarkand.jpg} "$HOME/.local/share/bg"
         setbg
         dwmblocks &
         # "renew dwm" in sysact exits with 129: restart dwm, keeping the windows
